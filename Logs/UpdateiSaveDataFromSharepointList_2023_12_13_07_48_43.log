@@ -1,0 +1,15 @@
+﻿07:48:44             Trace  -------> Log File Created
+07:48:44             Trace  -------> Checking for files in C:\Users\RPABOT27\.nuget\packages\UpdateiSaveDataFromSharepointList\1.0.6\lib\net45\Data\Input\ Path
+07:48:44             Trace  -------> Deleting the files in from C:\Users\RPABOT27\.nuget\packages\UpdateiSaveDataFromSharepointList\1.0.6\lib\net45\Data\Input\ Path
+07:48:46             Trace  -------> Opening applications...
+07:48:46             Trace  -------> Getting isave offer master list from share point list
+07:48:50             Trace  -------> Login to iSave application
+07:49:21             Trace  -------> Fetching Credentials for : RPABOT27_BOTCred
+07:49:26             Trace  -------> Login to iSave application completed succesfully
+07:49:28             Trace  -------> Getting bot logs list from share point list
+07:49:34             Trace  -------> Adding offer
+07:50:10             Trace  -------> Checking for files in C:\Users\RPABOT27\.nuget\packages\UpdateiSaveDataFromSharepointList\1.0.6\lib\net45\Data\Input\ Path
+07:50:10             Trace  -------> Downloading Offer images
+07:52:41             Trace  -------> Offer Added Successfully
+07:52:42             Trace  -------> Updating Bot Logs
+07:52:45             Trace  -------> Bot Log added for the offer ID 2023-12-12T18:31:29Z

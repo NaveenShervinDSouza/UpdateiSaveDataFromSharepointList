@@ -1,0 +1,5 @@
+﻿11:30:15             Trace  -------> Log File Created
+11:30:17             Trace  -------> Checking for files in C:\Users\EYNDSouza\Documents\Etihad Process\UpdateiSaveDataFromSharepointList\UpdateiSaveDataFromSharepointList\Data\Input\ Path
+11:30:19             Trace  -------> Deleting the files in from C:\Users\EYNDSouza\Documents\Etihad Process\UpdateiSaveDataFromSharepointList\UpdateiSaveDataFromSharepointList\Data\Input\ Path
+11:30:22             Trace  -------> Opening applications...
+11:30:22             Trace  -------> Getting isave offer master list from share point list

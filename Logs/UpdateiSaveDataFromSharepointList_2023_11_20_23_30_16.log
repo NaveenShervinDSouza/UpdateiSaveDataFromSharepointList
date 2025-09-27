@@ -1,0 +1,48 @@
+﻿23:30:16             Trace  -------> Log File Created
+23:30:17             Trace  -------> Checking for files in C:\Users\RPABOT27\.nuget\packages\UpdateiSaveDataFromSharepointList\1.0.6\lib\net45\Data\Input\ Path
+23:30:17             Trace  -------> Deleting the files in from C:\Users\RPABOT27\.nuget\packages\UpdateiSaveDataFromSharepointList\1.0.6\lib\net45\Data\Input\ Path
+23:30:18             Trace  -------> Opening applications...
+23:30:18             Trace  -------> Getting isave offer master list from share point list
+23:30:22             Trace  -------> Login to iSave application
+23:30:54             Trace  -------> Fetching Credentials for : RPABOT27_BOTCred
+23:30:59             Trace  -------> Login to iSave application completed succesfully
+23:31:01             Trace  -------> Getting bot logs list from share point list
+23:31:04             Trace  -------> Updating offer
+23:31:32             Trace  -------> Getting bot logs list from share point list
+23:31:35             Trace  -------> Updating offer
+23:32:46             Trace  -------> Checking for files in C:\Users\RPABOT27\.nuget\packages\UpdateiSaveDataFromSharepointList\1.0.6\lib\net45\Data\Input\ Path
+23:34:09             Trace  -------> Offer Updated Successfully
+23:34:10             Trace  -------> Updating Bot Logs
+23:34:13             Trace  -------> Bot Log added for the offer ID 2023-11-20T12:55:35Z
+23:34:13             Trace  -------> Getting bot logs list from share point list
+23:34:17             Trace  -------> Adding offer
+23:34:54             Trace  -------> Checking for files in C:\Users\RPABOT27\.nuget\packages\UpdateiSaveDataFromSharepointList\1.0.6\lib\net45\Data\Input\ Path
+23:34:54             Trace  -------> Deleting the files in from C:\Users\RPABOT27\.nuget\packages\UpdateiSaveDataFromSharepointList\1.0.6\lib\net45\Data\Input\ Path
+23:34:54             Trace  -------> Downloading Offer images
+23:37:24             Trace  -------> Offer Added Successfully
+23:37:24             Trace  -------> Updating Bot Logs
+23:37:26             Trace  -------> Bot Log added for the offer ID 2023-11-20T09:30:48Z
+23:37:26             Trace  -------> Getting bot logs list from share point list
+23:37:30             Trace  -------> Adding offer
+23:38:03             Trace  -------> Checking for files in C:\Users\RPABOT27\.nuget\packages\UpdateiSaveDataFromSharepointList\1.0.6\lib\net45\Data\Input\ Path
+23:38:03             Trace  -------> Deleting the files in from C:\Users\RPABOT27\.nuget\packages\UpdateiSaveDataFromSharepointList\1.0.6\lib\net45\Data\Input\ Path
+23:38:03             Trace  -------> Downloading Offer images
+23:39:11             Trace  -------> Offer Added Successfully
+23:39:11             Trace  -------> Updating Bot Logs
+23:39:13             Trace  -------> Bot Log added for the offer ID 2023-11-20T18:31:25Z
+23:39:13             Trace  -------> Getting bot logs list from share point list
+23:39:17             Trace  -------> Adding offer
+23:39:57             Trace  -------> Checking for files in C:\Users\RPABOT27\.nuget\packages\UpdateiSaveDataFromSharepointList\1.0.6\lib\net45\Data\Input\ Path
+23:39:57             Trace  -------> Deleting the files in from C:\Users\RPABOT27\.nuget\packages\UpdateiSaveDataFromSharepointList\1.0.6\lib\net45\Data\Input\ Path
+23:39:57             Trace  -------> Downloading Offer images
+23:41:18             Trace  -------> Offer Added Successfully
+23:41:18             Trace  -------> Updating Bot Logs
+23:41:20             Trace  -------> Bot Log added for the offer ID 2023-11-20T12:42:41Z
+23:41:20             Trace  -------> Getting bot logs list from share point list
+23:41:25             Trace  -------> Adding offer
+23:41:56             Trace  -------> Checking for files in C:\Users\RPABOT27\.nuget\packages\UpdateiSaveDataFromSharepointList\1.0.6\lib\net45\Data\Input\ Path
+23:41:56             Trace  -------> Deleting the files in from C:\Users\RPABOT27\.nuget\packages\UpdateiSaveDataFromSharepointList\1.0.6\lib\net45\Data\Input\ Path
+23:41:56             Trace  -------> Downloading Offer images
+23:43:18             Trace  -------> Offer Added Successfully
+23:43:18             Trace  -------> Updating Bot Logs
+23:43:20             Trace  -------> Bot Log added for the offer ID 5%-12.5%

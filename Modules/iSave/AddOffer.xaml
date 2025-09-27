@@ -1,0 +1,1439 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="AddOffer" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:uma="clr-namespace:UiPath.MicrosoftOffice365.Activities;assembly=UiPath.MicrosoftOffice365.Activities" xmlns:umac="clr-namespace:UiPath.MicrosoftOffice365.Activities.Contracts;assembly=UiPath.MicrosoftOffice365.Activities" xmlns:umas="clr-namespace:UiPath.MicrosoftOffice365.Activities.SharePoint;assembly=UiPath.MicrosoftOffice365.Activities" xmlns:umm="clr-namespace:UiPath.MicrosoftOffice365.Models;assembly=UiPath.MicrosoftOffice365" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_OfferCategory" Type="InArgument(x:String)" />
+    <x:Property Name="in_CompanyName" Type="InArgument(x:String)" />
+    <x:Property Name="in_OfferID" Type="InArgument(x:String)" />
+    <x:Property Name="in_StartDate" Type="InArgument(x:String)" />
+    <x:Property Name="in_EndDate" Type="InArgument(x:String)" />
+    <x:Property Name="in_OfferContact" Type="InArgument(x:String)" />
+    <x:Property Name="in_OfferEmail" Type="InArgument(x:String)" />
+    <x:Property Name="in_City" Type="InArgument(x:String)" />
+    <x:Property Name="in_OfferWebsite" Type="InArgument(x:String)" />
+    <x:Property Name="in_Country" Type="InArgument(x:String)" />
+    <x:Property Name="in_offerDetails" Type="InArgument(x:String)" />
+    <x:Property Name="in_TremsAndConditions" Type="InArgument(x:String)" />
+    <x:Property Name="in_HotOfferValidTo" Type="InArgument(x:String)" />
+    <x:Property Name="in_NewOfferValidTo" Type="InArgument(x:String)" />
+    <x:Property Name="in_offerType" Type="InArgument(x:String)" />
+    <x:Property Name="in_IsActive" Type="InArgument(x:String)" />
+    <x:Property sap2010:Annotation.AnnotationText="Dictionary structure to store configuration data of the process (settings, constants and assets)." Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+    <x:Property Name="in_LogFilePath" Type="InArgument(x:String)" />
+    <x:Property Name="in_TransactionItem" Type="InArgument(umm:Office365SharepointListItem)" />
+    <x:Property Name="out_Status" Type="OutArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>830,7226</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>AddOffer_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="68">
+      <x:String>Microsoft.Graph</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Management.Automation</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.InteropServices</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Files</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Files.Contracts</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.SharePoint</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Enums</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Models</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Shared.Activities.Business</x:String>
+      <x:String>UiPath.Shared.Activities.ConnectionService.Contracts</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="72">
+      <AssemblyReference>Microsoft.Bcl.AsyncInterfaces</AssemblyReference>
+      <AssemblyReference>Microsoft.Graph</AssemblyReference>
+      <AssemblyReference>Microsoft.Graph.Core</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Linq.Async.Queryable</AssemblyReference>
+      <AssemblyReference>System.Management.Automation</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.MicrosoftOffice365</AssemblyReference>
+      <AssemblyReference>UiPath.MicrosoftOffice365.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.MicrosoftOffice365.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.ViewModels</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="AddOffer" sap:VirtualizedContainerService.HintSize="840,7161" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="eflyerImagePath" />
+      <Variable x:TypeArguments="x:String" Name="logoImagePath" />
+      <Variable x:TypeArguments="x:String" Name="bannerImagePath" />
+      <Variable x:TypeArguments="x:String" Name="hotOfferImage" />
+      <Variable x:TypeArguments="x:String" Name="offerCategory" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:BrowserScope Browser="{x:Null}" SearchScope="{x:Null}" TimeoutMS="{x:Null}" UiBrowser="{x:Null}" BrowserType="Chrome" DisplayName="Attach Browser 'chrome.exe  iSave'" sap:VirtualizedContainerService.HintSize="778,7050" sap2010:WorkflowViewState.IdRef="BrowserScope_1" InformativeScreenshot="530689bcd9c543dd85401f12c3ed30d9" Selector="&lt;html app='chrome.exe' title='iSave' /&gt;&#xA;">
+      <ui:BrowserScope.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="ContextTarget" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="744,6903" sap2010:WorkflowViewState.IdRef="Sequence_2">
+            <Sequence.Variables>
+              <Variable x:TypeArguments="x:Boolean" Name="finalSubmit" />
+              <Variable x:TypeArguments="x:Boolean" Name="submit" />
+            </Sequence.Variables>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <ui:Click SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" AlterIfDisabled="True" ClickType="CLICK_SINGLE" DelayBefore="5000" DelayMS="5000" DisplayName="Click - Home" sap:VirtualizedContainerService.HintSize="682,107" sap2010:WorkflowViewState.IdRef="Click_1" KeyModifiers="None" MouseButton="BTN_LEFT">
+              <ui:Click.CursorPosition>
+                <ui:CursorPosition Position="Center">
+                  <ui:CursorPosition.OffsetX>
+                    <InArgument x:TypeArguments="x:Int32" />
+                  </ui:CursorPosition.OffsetX>
+                  <ui:CursorPosition.OffsetY>
+                    <InArgument x:TypeArguments="x:Int32" />
+                  </ui:CursorPosition.OffsetY>
+                </ui:CursorPosition>
+              </ui:Click.CursorPosition>
+              <ui:Click.Target>
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="667d5274-49b9-42b9-a87d-85fe1e6f5c9e" InformativeScreenshot="352f0a4476508e45e9b5168bf57ae330" Selector="&lt;webctrl aaname='HOME' tag='A' /&gt;&#xA;" WaitForReady="COMPLETE">
+                  <ui:Target.TimeoutMS>
+                    <InArgument x:TypeArguments="x:Int32" />
+                  </ui:Target.TimeoutMS>
+                </ui:Target>
+              </ui:Click.Target>
+            </ui:Click>
+            <ui:Click DelayBefore="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" AlterIfDisabled="True" ClickType="CLICK_SINGLE" DelayMS="5000" DisplayName="Click - Admin" sap:VirtualizedContainerService.HintSize="682,107" sap2010:WorkflowViewState.IdRef="Click_2" KeyModifiers="None" MouseButton="BTN_LEFT">
+              <ui:Click.CursorPosition>
+                <ui:CursorPosition Position="Center">
+                  <ui:CursorPosition.OffsetX>
+                    <InArgument x:TypeArguments="x:Int32" />
+                  </ui:CursorPosition.OffsetX>
+                  <ui:CursorPosition.OffsetY>
+                    <InArgument x:TypeArguments="x:Int32" />
+                  </ui:CursorPosition.OffsetY>
+                </ui:CursorPosition>
+              </ui:Click.CursorPosition>
+              <ui:Click.Target>
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="c0412661-2ec9-4c1f-8342-98cfb0f69701" InformativeScreenshot="d2b5021f6b60806a43b6dc8e5d0525ab" Selector="&lt;webctrl aaname='ADMIN' tag='A' /&gt;&#xA;" WaitForReady="COMPLETE">
+                  <ui:Target.TimeoutMS>
+                    <InArgument x:TypeArguments="x:Int32" />
+                  </ui:Target.TimeoutMS>
+                </ui:Target>
+              </ui:Click.Target>
+            </ui:Click>
+            <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click - Add New" sap:VirtualizedContainerService.HintSize="682,107" sap2010:WorkflowViewState.IdRef="Click_3" KeyModifiers="None" MouseButton="BTN_LEFT">
+              <ui:Click.CursorPosition>
+                <ui:CursorPosition Position="Center">
+                  <ui:CursorPosition.OffsetX>
+                    <InArgument x:TypeArguments="x:Int32" />
+                  </ui:CursorPosition.OffsetX>
+                  <ui:CursorPosition.OffsetY>
+                    <InArgument x:TypeArguments="x:Int32" />
+                  </ui:CursorPosition.OffsetY>
+                </ui:CursorPosition>
+              </ui:Click.CursorPosition>
+              <ui:Click.Target>
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="ee238258-4f3b-4751-9f1c-10a066cf592d" InformativeScreenshot="13b12a78da161c7a79eb283e764fb539" Selector="&lt;webctrl tag='INPUT' type='image' aaname='Add New' /&gt;&#xA;">
+                  <ui:Target.TimeoutMS>
+                    <InArgument x:TypeArguments="x:Int32" />
+                  </ui:Target.TimeoutMS>
+                  <ui:Target.WaitForReady>
+                    <InArgument x:TypeArguments="ui:WaitForReady" />
+                  </ui:Target.WaitForReady>
+                </ui:Target>
+              </ui:Click.Target>
+            </ui:Click>
+            <uma:Office365ApplicationScope Account="{x:Null}" CertificateAsBase64="{x:Null}" CertificatePassword="{x:Null}" ConnectionAccountName="{x:Null}" ConnectionId="{x:Null}" Connector="{x:Null}" ContinueOnError="{x:Null}" OAuth2Username="{x:Null}" Password="{x:Null}" SecureApplicationSecret="{x:Null}" SecurePassword="{x:Null}" Timeout="{x:Null}" Username="{x:Null}" ApplicationId="[in_Config(&quot;O365_ApplicationID&quot;).ToString]" ApplicationSecret="[in_Config(&quot;O365_SecretID&quot;).tostring]" AuthenticationType="ApplicationIdAndSecret" DisplayName="Microsoft Office 365 Scope - Sharepoint List" Environment="Global" sap:VirtualizedContainerService.HintSize="682,1100" sap2010:WorkflowViewState.IdRef="Office365ApplicationScope_1" OAuthApplication="UiPath" TenantId="[in_Config(&quot;O365_TenantID&quot;).toString]" UseConnectionService="False">
+              <uma:Office365ApplicationScope.AuthenticationScopes>
+                <scg:List x:TypeArguments="InArgument(x:String)" Capacity="1">
+                  <InArgument x:TypeArguments="x:String">https://graph.microsoft.com/.default</InArgument>
+                </scg:List>
+              </uma:Office365ApplicationScope.AuthenticationScopes>
+              <uma:Office365ApplicationScope.Body>
+                <ActivityAction x:TypeArguments="umac:IClientServices">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="umac:IClientServices" Name="ParentScope" />
+                  </ActivityAction.Argument>
+                  <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="648,1015" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                    <Sequence.Variables>
+                      <Variable x:TypeArguments="umm:Office365SharepointList" Name="sharepointListOfferMaster" />
+                      <Variable x:TypeArguments="x:Int32" Name="index" />
+                      <Variable x:TypeArguments="umm:Office365SharepointList" Name="sharepointListBotLogs" />
+                      <Variable x:TypeArguments="umm:Office365SharepointList" Name="sharepointListCategoryList" />
+                    </Sequence.Variables>
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <umas:GetListInfo ContinueOnError="{x:Null}" AuthScopesInvalid="False" DisplayName="Get List Info - Category List" sap:VirtualizedContainerService.HintSize="606,185" sap2010:WorkflowViewState.IdRef="GetListInfo_1" IncludeColumnsDefinitions="True" List="[sharepointListCategoryList]" ListTitleOrId="[in_Config(&quot;CategoryList&quot;).ToString]" SiteUrlOrId="[in_Config(&quot;SharepointListURL&quot;).ToString]" />
+                    <umas:ForEachListItem CurrentIndex="{x:Null}" Filter="{x:Null}" DisplayName="For Each List Item - CategoryList" sap:VirtualizedContainerService.HintSize="606,702" sap2010:WorkflowViewState.IdRef="ForEachListItem_1" List="[sharepointListCategoryList]">
+                      <umas:ForEachListItem.Body>
+                        <ActivityAction x:TypeArguments="umm:Office365SharepointListItem, x:Int32">
+                          <ActivityAction.Argument1>
+                            <DelegateInArgument x:TypeArguments="umm:Office365SharepointListItem" Name="ListItem" />
+                          </ActivityAction.Argument1>
+                          <ActivityAction.Argument2>
+                            <DelegateInArgument x:TypeArguments="x:Int32" Name="ListItemIndex" />
+                          </ActivityAction.Argument2>
+                          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="572,528" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                            <If Condition="[ListItem.Id.Equals(in_OfferCategory)]" DisplayName="If - CategoryList" sap:VirtualizedContainerService.HintSize="510,417" sap2010:WorkflowViewState.IdRef="If_5">
+                              <If.Then>
+                                <Sequence sap:VirtualizedContainerService.HintSize="476,235" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                  <Assign DisplayName="Assign - CategoryList" sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_1">
+                                    <Assign.To>
+                                      <OutArgument x:TypeArguments="x:String">[offerCategory]</OutArgument>
+                                    </Assign.To>
+                                    <Assign.Value>
+                                      <InArgument x:TypeArguments="x:String">[ListItem.Fields.Where(Function(X) X.Name.Equals("Title"))(0).value.ToString]</InArgument>
+                                    </Assign.Value>
+                                  </Assign>
+                                  <ui:Break sap:VirtualizedContainerService.HintSize="434,25" sap2010:WorkflowViewState.IdRef="Break_1" />
+                                </Sequence>
+                              </If.Then>
+                              <If.Else>
+                                <Sequence DisplayName="" sap2010:WorkflowViewState.IdRef="Sequence_17" />
+                              </If.Else>
+                            </If>
+                          </Sequence>
+                        </ActivityAction>
+                      </umas:ForEachListItem.Body>
+                    </umas:ForEachListItem>
+                  </Sequence>
+                </ActivityAction>
+              </uma:Office365ApplicationScope.Body>
+            </uma:Office365ApplicationScope>
+            <ui:SelectItem ContinueOnError="{x:Null}" DelayAfter="{x:Null}" AlterIfDisabled="True" DelayBefore="5000" DisplayName="Select Item - Offer Category" sap:VirtualizedContainerService.HintSize="682,155" sap2010:WorkflowViewState.IdRef="SelectItem_1" Item="[offerCategory]">
+              <ui:SelectItem.Items>
+                <scg:List x:TypeArguments="x:String" Capacity="32">
+                  <x:String>-- Category --</x:String>
+                  <x:String>Attractions &amp; Leisure</x:String>
+                  <x:String>Banking and Insurance</x:String>
+                  <x:String>Car Rental</x:String>
+                  <x:String>Car Sales</x:String>
+                  <x:String>Car Services</x:String>
+                  <x:String>Competitions</x:String>
+                  <x:String>Concerts &amp; Events</x:String>
+                  <x:String>Education and Childcare</x:String>
+                  <x:String>FAQ</x:String>
+                  <x:String>Food &amp; Drink</x:String>
+                  <x:String>Hotels</x:String>
+                  <x:String>Medical and Dental</x:String>
+                  <x:String>Other Services</x:String>
+                  <x:String>Property and Investments</x:String>
+                  <x:String>Salons &amp; Spas</x:String>
+                  <x:String>Shopping – Fashion</x:String>
+                  <x:String>Shopping – Home</x:String>
+                  <x:String>Shopping – Other</x:String>
+                  <x:String>Special Offers</x:String>
+                  <x:String>Sports &amp; Fitness</x:String>
+                </scg:List>
+              </ui:SelectItem.Items>
+              <ui:SelectItem.Target>
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="e6f8279f-7b96-4895-8394-2759438b39a4" InformativeScreenshot="91a327ab87f07e9d2f360532bf736570" Selector="&lt;webctrl tag='SELECT' class='form-control' /&gt;&#xA;" WaitForReady="COMPLETE">
+                  <ui:Target.TimeoutMS>
+                    <InArgument x:TypeArguments="x:Int32" />
+                  </ui:Target.TimeoutMS>
+                </ui:Target>
+              </ui:SelectItem.Target>
+            </ui:SelectItem>
+            <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" DisplayName="Type Into - Title" sap:VirtualizedContainerService.HintSize="682,155" sap2010:WorkflowViewState.IdRef="TypeInto_1" Text="[in_CompanyName+&quot;( &quot;+in_OfferID+&quot; )&quot;]">
+              <ui:TypeInto.Target>
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="6ea761e8-4604-4ced-af2d-e3c3628e1d52" InformativeScreenshot="868c5c50346c62b7cd889a0778731d51" Selector="&lt;webctrl tag='INPUT' type='text' parentclass='col-lg-6 col-xs-12 col-sm-6' /&gt;&#xA;">
+                  <ui:Target.TimeoutMS>
+                    <InArgument x:TypeArguments="x:Int32" />
+                  </ui:Target.TimeoutMS>
+                  <ui:Target.WaitForReady>
+                    <InArgument x:TypeArguments="ui:WaitForReady" />
+                  </ui:Target.WaitForReady>
+                </ui:Target>
+              </ui:TypeInto.Target>
+            </ui:TypeInto>
+            <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" DisplayName="Type Into - Valid From" sap:VirtualizedContainerService.HintSize="682,155" sap2010:WorkflowViewState.IdRef="TypeInto_2" Text="[DateTime.ParseExact(in_StartDate,&quot;MM/dd/yyyy HH:mm:ss&quot;,System.Globalization.CultureInfo.InvariantCulture).ToString(&quot;dd/MM/yyyy&quot;)]">
+              <ui:TypeInto.Target>
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="ee8c3452-c5b0-4374-9e93-14ee93b71495" InformativeScreenshot="a11c4659d90828dbc63afa50a8d4dfd0" Selector="&lt;webctrl tag='INPUT' type='text' parentclass='col-lg-2 col-xs-4 col-sm-2' /&gt;&#xA;">
+                  <ui:Target.TimeoutMS>
+                    <InArgument x:TypeArguments="x:Int32" />
+                  </ui:Target.TimeoutMS>
+                  <ui:Target.WaitForReady>
+                    <InArgument x:TypeArguments="ui:WaitForReady" />
+                  </ui:Target.WaitForReady>
+                </ui:Target>
+              </ui:TypeInto.Target>
+            </ui:TypeInto>
+            <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" DisplayName="Type Into - Valid To" sap:VirtualizedContainerService.HintSize="682,155" sap2010:WorkflowViewState.IdRef="TypeInto_3" Text="[DateTime.ParseExact(in_EndDate,&quot;MM/dd/yyyy HH:mm:ss&quot;,System.Globalization.CultureInfo.InvariantCulture).ToString(&quot;dd/MM/yyyy&quot;)]">
+              <ui:TypeInto.Target>
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="bb544eaf-e221-4eee-b94e-7f1cc586900d" InformativeScreenshot="0865dd076f2c5a45c76747e7814a915d" Selector="&lt;webctrl id='ctl00_cphiSaveCard_tbValidTo' tag='INPUT' type='text' /&gt;">
+                  <ui:Target.TimeoutMS>
+                    <InArgument x:TypeArguments="x:Int32" />
+                  </ui:Target.TimeoutMS>
+                  <ui:Target.WaitForReady>
+                    <InArgument x:TypeArguments="ui:WaitForReady" />
+                  </ui:Target.WaitForReady>
+                </ui:Target>
+              </ui:TypeInto.Target>
+            </ui:TypeInto>
+            <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" DisplayName="Type Into - Address" sap:VirtualizedContainerService.HintSize="682,155" sap2010:WorkflowViewState.IdRef="TypeInto_4" Text="[in_OfferContact+vbLf+in_OfferEmail+vbLf+in_OfferWebsite+vbLf+in_City+&quot;, &quot;+in_Country]">
+              <ui:TypeInto.Target>
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="ff766839-4e59-4403-b7bd-80e26ba2dd41" InformativeScreenshot="6d008d0a95fe1bcd35745c7a53ebbadb" Selector="&lt;webctrl tag='B' aaname='Address:' /&gt;&#xA;&lt;nav up='1' /&gt;&#xA;&lt;webctrl tag='IFRAME' parentname='aspnetForm' idx='1' /&gt;&#xA;">
+                  <ui:Target.TimeoutMS>
+                    <InArgument x:TypeArguments="x:Int32" />
+                  </ui:Target.TimeoutMS>
+                  <ui:Target.WaitForReady>
+                    <InArgument x:TypeArguments="ui:WaitForReady" />
+                  </ui:Target.WaitForReady>
+                </ui:Target>
+              </ui:TypeInto.Target>
+            </ui:TypeInto>
+            <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" DisplayName="Type Into - Summary" sap:VirtualizedContainerService.HintSize="682,155" sap2010:WorkflowViewState.IdRef="TypeInto_5" Text="[in_offerDetails+vbLf+in_TremsAndConditions+vblf]">
+              <ui:TypeInto.Target>
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="a5786e87-29bb-47c6-99a5-2ba5041452c5" InformativeScreenshot="4aff19911d6481e636a31bed0aacf915" Selector="&lt;webctrl tag='B' aaname='Summary:' /&gt;&#xA;&lt;nav up='1' /&gt;&#xA;&lt;webctrl tag='IFRAME' parentclass='dxheDesignViewArea dxheViewArea dxhe-docTypeXHTML' /&gt;&#xA;">
+                  <ui:Target.TimeoutMS>
+                    <InArgument x:TypeArguments="x:Int32" />
+                  </ui:Target.TimeoutMS>
+                  <ui:Target.WaitForReady>
+                    <InArgument x:TypeArguments="ui:WaitForReady" />
+                  </ui:Target.WaitForReady>
+                </ui:Target>
+              </ui:TypeInto.Target>
+            </ui:TypeInto>
+            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke DeleteFilesFromFolder workflow" sap:VirtualizedContainerService.HintSize="682,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="Framework\DeleteFilesFromFolder.xaml">
+              <ui:InvokeWorkflowFile.Arguments>
+                <InArgument x:TypeArguments="x:String" x:Key="in_Folder">[Path.Combine(Environment.CurrentDirectory,in_Config("DownloadPath").ToString)]</InArgument>
+                <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_LogFilePath">[in_LogFilePath]</InArgument>
+              </ui:InvokeWorkflowFile.Arguments>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </ui:InvokeWorkflowFile>
+            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke Logging_LogMessage workflow" sap:VirtualizedContainerService.HintSize="682,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="Modules\Logging\Logging_LogMessage.xaml">
+              <ui:InvokeWorkflowFile.Arguments>
+                <InArgument x:TypeArguments="x:String" x:Key="in_LogFilePath">[in_LogFilePath]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_Message">Downloading Offer images</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_Type">Trace</InArgument>
+              </ui:InvokeWorkflowFile.Arguments>
+            </ui:InvokeWorkflowFile>
+            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke DownloadImage workflow" sap:VirtualizedContainerService.HintSize="682,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Modules\iSave\DownloadImage.xaml">
+              <ui:InvokeWorkflowFile.Arguments>
+                <OutArgument x:TypeArguments="x:String" x:Key="out_BannerImagePath">[bannerImagePath]</OutArgument>
+                <OutArgument x:TypeArguments="x:String" x:Key="out_LogoImagePath">[logoImagePath]</OutArgument>
+                <OutArgument x:TypeArguments="x:String" x:Key="out_eflyerImagePath">[eflyerImagePath]</OutArgument>
+                <OutArgument x:TypeArguments="x:String" x:Key="out_HotOfferImage">[hotOfferImage]</OutArgument>
+                <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_LogFilePath">[in_LogFilePath]</InArgument>
+                <InArgument x:TypeArguments="umm:Office365SharepointListItem" x:Key="in_TransactionItem">[in_TransactionItem]</InArgument>
+              </ui:InvokeWorkflowFile.Arguments>
+            </ui:InvokeWorkflowFile>
+            <If Condition="[String.IsNullOrEmpty(eflyerImagePath)]" DisplayName="If - eflyer image exists" sap:VirtualizedContainerService.HintSize="682,1204" sap2010:WorkflowViewState.IdRef="If_6">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <If.Then>
+                <Sequence DisplayName="" sap:VirtualizedContainerService.HintSize="300,80" sap2010:WorkflowViewState.IdRef="Sequence_18">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </Sequence>
+              </If.Then>
+              <If.Else>
+                <Sequence sap:VirtualizedContainerService.HintSize="492,942" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <Sequence DisplayName="eflyer image exists" sap:VirtualizedContainerService.HintSize="450,854" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DelayMS="3000" DisplayName="Click - Insert Image" sap:VirtualizedContainerService.HintSize="388,107" sap2010:WorkflowViewState.IdRef="Click_4" KeyModifiers="None" MouseButton="BTN_LEFT">
+                      <ui:Click.CursorPosition>
+                        <ui:CursorPosition Position="Center">
+                          <ui:CursorPosition.OffsetX>
+                            <InArgument x:TypeArguments="x:Int32" />
+                          </ui:CursorPosition.OffsetX>
+                          <ui:CursorPosition.OffsetY>
+                            <InArgument x:TypeArguments="x:Int32" />
+                          </ui:CursorPosition.OffsetY>
+                        </ui:CursorPosition>
+                      </ui:Click.CursorPosition>
+                      <ui:Click.Target>
+                        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="ae1c58cc-80f8-48b1-84f5-7b98755a6b84" InformativeScreenshot="3880467fa55efb98df6c6a4ac7ac4d1a" Selector="&lt;webctrl id='ctl00_cphiSaveCard_aHESummary_TD_T0_DXI15_Img' tag='IMG' /&gt;">
+                          <ui:Target.TimeoutMS>
+                            <InArgument x:TypeArguments="x:Int32" />
+                          </ui:Target.TimeoutMS>
+                          <ui:Target.WaitForReady>
+                            <InArgument x:TypeArguments="ui:WaitForReady" />
+                          </ui:Target.WaitForReady>
+                        </ui:Target>
+                      </ui:Click.Target>
+                    </ui:Click>
+                    <ui:Click AlterIfDisabled="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DelayBefore="2000" DisplayName="Click - Browse" sap:VirtualizedContainerService.HintSize="388,107" sap2010:WorkflowViewState.IdRef="Click_5" KeyModifiers="None" MouseButton="BTN_LEFT">
+                      <ui:Click.CursorPosition>
+                        <ui:CursorPosition Position="Center">
+                          <ui:CursorPosition.OffsetX>
+                            <InArgument x:TypeArguments="x:Int32" />
+                          </ui:CursorPosition.OffsetX>
+                          <ui:CursorPosition.OffsetY>
+                            <InArgument x:TypeArguments="x:Int32" />
+                          </ui:CursorPosition.OffsetY>
+                        </ui:CursorPosition>
+                      </ui:Click.CursorPosition>
+                      <ui:Click.Target>
+                        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="58d093eb-f316-43c9-b521-92756afe8bb8" InformativeScreenshot="eaec604706e47ec19486d636221523fb" Selector="&lt;webctrl aaname='Browse...' tableRow='4' tag='A' /&gt;&#xA;">
+                          <ui:Target.TimeoutMS>
+                            <InArgument x:TypeArguments="x:Int32" />
+                          </ui:Target.TimeoutMS>
+                          <ui:Target.WaitForReady>
+                            <InArgument x:TypeArguments="ui:WaitForReady" />
+                          </ui:Target.WaitForReady>
+                        </ui:Target>
+                      </ui:Click.Target>
+                    </ui:Click>
+                    <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" DisplayName="Type Into - Choose file" sap:VirtualizedContainerService.HintSize="388,155" sap2010:WorkflowViewState.IdRef="TypeInto_6" Text="[eflyerImagePath]">
+                      <ui:TypeInto.Target>
+                        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="10e0fa0d-5225-4a5a-8e8c-a64b283dcb79" InformativeScreenshot="5e2c6acfbfb205d721ec026cd545310d" Selector="&lt;wnd app='chrome.exe' cls='#32770' title='Open' /&gt;&#xA;&lt;wnd aaname='File name:' cls='Edit' /&gt;&#xA;">
+                          <ui:Target.TimeoutMS>
+                            <InArgument x:TypeArguments="x:Int32" />
+                          </ui:Target.TimeoutMS>
+                          <ui:Target.WaitForReady>
+                            <InArgument x:TypeArguments="ui:WaitForReady" />
+                          </ui:Target.WaitForReady>
+                        </ui:Target>
+                      </ui:TypeInto.Target>
+                    </ui:TypeInto>
+                    <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click - Open" sap:VirtualizedContainerService.HintSize="388,107" sap2010:WorkflowViewState.IdRef="Click_6" KeyModifiers="None" MouseButton="BTN_LEFT">
+                      <ui:Click.CursorPosition>
+                        <ui:CursorPosition Position="Center">
+                          <ui:CursorPosition.OffsetX>
+                            <InArgument x:TypeArguments="x:Int32" />
+                          </ui:CursorPosition.OffsetX>
+                          <ui:CursorPosition.OffsetY>
+                            <InArgument x:TypeArguments="x:Int32" />
+                          </ui:CursorPosition.OffsetY>
+                        </ui:CursorPosition>
+                      </ui:Click.CursorPosition>
+                      <ui:Click.Target>
+                        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="b7af2058-2fcb-4cfa-987e-ab4bfe5523e3" InformativeScreenshot="e405247c90078cf97425e53f12d99f15" Selector="&lt;wnd app='chrome.exe' cls='#32770' title='Open' /&gt;&#xA;&lt;wnd aaname='Open' cls='Button' /&gt;&#xA;">
+                          <ui:Target.TimeoutMS>
+                            <InArgument x:TypeArguments="x:Int32" />
+                          </ui:Target.TimeoutMS>
+                          <ui:Target.WaitForReady>
+                            <InArgument x:TypeArguments="ui:WaitForReady" />
+                          </ui:Target.WaitForReady>
+                        </ui:Target>
+                      </ui:Click.Target>
+                    </ui:Click>
+                    <ui:Click AlterIfDisabled="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DelayBefore="3000" DisplayName="Click - Ok" sap:VirtualizedContainerService.HintSize="388,107" sap2010:WorkflowViewState.IdRef="Click_7" KeyModifiers="None" MouseButton="BTN_LEFT">
+                      <ui:Click.CursorPosition>
+                        <ui:CursorPosition Position="Center">
+                          <ui:CursorPosition.OffsetX>
+                            <InArgument x:TypeArguments="x:Int32" />
+                          </ui:CursorPosition.OffsetX>
+                          <ui:CursorPosition.OffsetY>
+                            <InArgument x:TypeArguments="x:Int32" />
+                          </ui:CursorPosition.OffsetY>
+                        </ui:CursorPosition>
+                      </ui:Click.CursorPosition>
+                      <ui:Click.Target>
+                        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="b186b418-0331-45e9-bbd4-c2e1952566a8" InformativeScreenshot="9ed5217db53ad4837180db5ef26a0ade" Selector="&lt;webctrl parentid='ctl00_cphiSaveCard_aHESummary_insertimagedialog_ctl00_ctl04_ctl0*' tableCol='4' tag='DIV' class='dxb' tableRow='1' /&gt;&#xA;" WaitForReady="COMPLETE">
+                          <ui:Target.TimeoutMS>
+                            <InArgument x:TypeArguments="x:Int32" />
+                          </ui:Target.TimeoutMS>
+                        </ui:Target>
+                      </ui:Click.Target>
+                    </ui:Click>
+                  </Sequence>
+                </Sequence>
+              </If.Else>
+            </If>
+            <If Condition="[String.IsNullOrEmpty(logoImagePath)]" DisplayName="If - Upload Icon Image" sap:VirtualizedContainerService.HintSize="682,52" sap2010:WorkflowViewState.IdRef="If_7">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <If.Else>
+                <Sequence sap:VirtualizedContainerService.HintSize="242,158" sap2010:WorkflowViewState.IdRef="Sequence_12">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <Sequence DisplayName="Upload Icon Image" sap:VirtualizedContainerService.HintSize="200,66" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click - Icon Image" sap:VirtualizedContainerService.HintSize="334,106" sap2010:WorkflowViewState.IdRef="Click_8" KeyModifiers="None" MouseButton="BTN_LEFT">
+                      <ui:Click.CursorPosition>
+                        <ui:CursorPosition Position="Center">
+                          <ui:CursorPosition.OffsetX>
+                            <InArgument x:TypeArguments="x:Int32" />
+                          </ui:CursorPosition.OffsetX>
+                          <ui:CursorPosition.OffsetY>
+                            <InArgument x:TypeArguments="x:Int32" />
+                          </ui:CursorPosition.OffsetY>
+                        </ui:CursorPosition>
+                      </ui:Click.CursorPosition>
+                      <ui:Click.Target>
+                        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="e2f4f0f8-afe0-4973-be90-ca913ab24746" InformativeScreenshot="1d92903bebc859a960c18e480f3dfd02" Selector="&lt;webctrl tag='INPUT' type='file' tabindex='11' /&gt;&#xA;">
+                          <ui:Target.TimeoutMS>
+                            <InArgument x:TypeArguments="x:Int32" />
+                          </ui:Target.TimeoutMS>
+                          <ui:Target.WaitForReady>
+                            <InArgument x:TypeArguments="ui:WaitForReady" />
+                          </ui:Target.WaitForReady>
+                        </ui:Target>
+                      </ui:Click.Target>
+                    </ui:Click>
+                    <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" DisplayName="Type Into - Icon Image " sap:VirtualizedContainerService.HintSize="334,134" sap2010:WorkflowViewState.IdRef="TypeInto_7" Text="[logoImagePath]">
+                      <ui:TypeInto.Target>
+                        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="0c6c3e3c-4d5a-4603-bc22-42fe15ad1ff7" InformativeScreenshot="5bca6249e9a063561aafa923275eace6" Selector="&lt;wnd app='chrome.exe' cls='#32770' title='Open' /&gt;&#xA;&lt;wnd aaname='File name:' cls='Edit' /&gt;&#xA;">
+                          <ui:Target.TimeoutMS>
+                            <InArgument x:TypeArguments="x:Int32" />
+                          </ui:Target.TimeoutMS>
+                          <ui:Target.WaitForReady>
+                            <InArgument x:TypeArguments="ui:WaitForReady" />
+                          </ui:Target.WaitForReady>
+                        </ui:Target>
+                      </ui:TypeInto.Target>
+                    </ui:TypeInto>
+                    <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click - Open" sap:VirtualizedContainerService.HintSize="334,106" sap2010:WorkflowViewState.IdRef="Click_12" KeyModifiers="None" MouseButton="BTN_LEFT">
+                      <ui:Click.CursorPosition>
+                        <ui:CursorPosition Position="Center">
+                          <ui:CursorPosition.OffsetX>
+                            <InArgument x:TypeArguments="x:Int32" />
+                          </ui:CursorPosition.OffsetX>
+                          <ui:CursorPosition.OffsetY>
+                            <InArgument x:TypeArguments="x:Int32" />
+                          </ui:CursorPosition.OffsetY>
+                        </ui:CursorPosition>
+                      </ui:Click.CursorPosition>
+                      <ui:Click.Target>
+                        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="3be864c1-c33b-4654-9738-8f56345a0ed9" InformativeScreenshot="faa8740e3b3f8666583cc1a66dd9489e" Selector="&lt;wnd app='chrome.exe' cls='#32770' title='Open' /&gt;&#xA;&lt;wnd aaname='Open' cls='Button' /&gt;&#xA;">
+                          <ui:Target.TimeoutMS>
+                            <InArgument x:TypeArguments="x:Int32" />
+                          </ui:Target.TimeoutMS>
+                          <ui:Target.WaitForReady>
+                            <InArgument x:TypeArguments="ui:WaitForReady" />
+                          </ui:Target.WaitForReady>
+                        </ui:Target>
+                      </ui:Click.Target>
+                    </ui:Click>
+                    <ui:Click AlterIfDisabled="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DelayBefore="3000" DisplayName="Click - Upload" sap:VirtualizedContainerService.HintSize="334,106" sap2010:WorkflowViewState.IdRef="Click_15" KeyModifiers="None" MouseButton="BTN_LEFT">
+                      <ui:Click.CursorPosition>
+                        <ui:CursorPosition Position="Center">
+                          <ui:CursorPosition.OffsetX>
+                            <InArgument x:TypeArguments="x:Int32" />
+                          </ui:CursorPosition.OffsetX>
+                          <ui:CursorPosition.OffsetY>
+                            <InArgument x:TypeArguments="x:Int32" />
+                          </ui:CursorPosition.OffsetY>
+                        </ui:CursorPosition>
+                      </ui:Click.CursorPosition>
+                      <ui:Click.Target>
+                        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="d8ff8e31-1935-4038-97c5-feb1f737f871" InformativeScreenshot="f95245246a5fe726365a60fcf00a88b1" Selector="&lt;webctrl tag='INPUT' type='image' tabindex='12' /&gt;&#xA;">
+                          <ui:Target.TimeoutMS>
+                            <InArgument x:TypeArguments="x:Int32" />
+                          </ui:Target.TimeoutMS>
+                          <ui:Target.WaitForReady>
+                            <InArgument x:TypeArguments="ui:WaitForReady" />
+                          </ui:Target.WaitForReady>
+                        </ui:Target>
+                      </ui:Click.Target>
+                    </ui:Click>
+                  </Sequence>
+                </Sequence>
+              </If.Else>
+            </If>
+            <If Condition="[String.IsNullOrEmpty(hotOfferImage)]" DisplayName="If - Upload Hot Offers" sap:VirtualizedContainerService.HintSize="682,52" sap2010:WorkflowViewState.IdRef="If_9">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <If.Else>
+                <Sequence sap:VirtualizedContainerService.HintSize="242,158" sap2010:WorkflowViewState.IdRef="Sequence_15">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <Sequence DisplayName="Upload Hot Offers" sap:VirtualizedContainerService.HintSize="200,66" sap2010:WorkflowViewState.IdRef="Sequence_14">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <If Condition="[String.IsNullOrEmpty(hotOfferImage)]" sap:VirtualizedContainerService.HintSize="521,811" sap2010:WorkflowViewState.IdRef="If_8">
+                      <If.Else>
+                        <Sequence sap:VirtualizedContainerService.HintSize="376,664" sap2010:WorkflowViewState.IdRef="Sequence_13">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click - Hot Offers " sap:VirtualizedContainerService.HintSize="334,106" sap2010:WorkflowViewState.IdRef="Click_19" KeyModifiers="None" MouseButton="BTN_LEFT">
+                            <ui:Click.CursorPosition>
+                              <ui:CursorPosition Position="Center">
+                                <ui:CursorPosition.OffsetX>
+                                  <InArgument x:TypeArguments="x:Int32" />
+                                </ui:CursorPosition.OffsetX>
+                                <ui:CursorPosition.OffsetY>
+                                  <InArgument x:TypeArguments="x:Int32" />
+                                </ui:CursorPosition.OffsetY>
+                              </ui:CursorPosition>
+                            </ui:Click.CursorPosition>
+                            <ui:Click.Target>
+                              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="e2f4f0f8-afe0-4973-be90-ca913ab24746" InformativeScreenshot="1d92903bebc859a960c18e480f3dfd02" Selector="&lt;webctrl tag='INPUT' type='file' tabindex='13' /&gt;&#xA;">
+                                <ui:Target.TimeoutMS>
+                                  <InArgument x:TypeArguments="x:Int32" />
+                                </ui:Target.TimeoutMS>
+                                <ui:Target.WaitForReady>
+                                  <InArgument x:TypeArguments="ui:WaitForReady" />
+                                </ui:Target.WaitForReady>
+                              </ui:Target>
+                            </ui:Click.Target>
+                          </ui:Click>
+                          <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" DisplayName="Type Into - Hot offers Image " sap:VirtualizedContainerService.HintSize="334,134" sap2010:WorkflowViewState.IdRef="TypeInto_12" Text="[hotOfferImage]">
+                            <ui:TypeInto.Target>
+                              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="0c6c3e3c-4d5a-4603-bc22-42fe15ad1ff7" InformativeScreenshot="5bca6249e9a063561aafa923275eace6" Selector="&lt;wnd app='chrome.exe' cls='#32770' title='Open' /&gt;&#xA;&lt;wnd aaname='File name:' cls='Edit' /&gt;&#xA;">
+                                <ui:Target.TimeoutMS>
+                                  <InArgument x:TypeArguments="x:Int32" />
+                                </ui:Target.TimeoutMS>
+                                <ui:Target.WaitForReady>
+                                  <InArgument x:TypeArguments="ui:WaitForReady" />
+                                </ui:Target.WaitForReady>
+                              </ui:Target>
+                            </ui:TypeInto.Target>
+                          </ui:TypeInto>
+                          <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click - Open" sap:VirtualizedContainerService.HintSize="334,106" sap2010:WorkflowViewState.IdRef="Click_20" KeyModifiers="None" MouseButton="BTN_LEFT">
+                            <ui:Click.CursorPosition>
+                              <ui:CursorPosition Position="Center">
+                                <ui:CursorPosition.OffsetX>
+                                  <InArgument x:TypeArguments="x:Int32" />
+                                </ui:CursorPosition.OffsetX>
+                                <ui:CursorPosition.OffsetY>
+                                  <InArgument x:TypeArguments="x:Int32" />
+                                </ui:CursorPosition.OffsetY>
+                              </ui:CursorPosition>
+                            </ui:Click.CursorPosition>
+                            <ui:Click.Target>
+                              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="3be864c1-c33b-4654-9738-8f56345a0ed9" InformativeScreenshot="faa8740e3b3f8666583cc1a66dd9489e" Selector="&lt;wnd app='chrome.exe' cls='#32770' title='Open' /&gt;&#xA;&lt;wnd aaname='Open' cls='Button' /&gt;&#xA;">
+                                <ui:Target.TimeoutMS>
+                                  <InArgument x:TypeArguments="x:Int32" />
+                                </ui:Target.TimeoutMS>
+                                <ui:Target.WaitForReady>
+                                  <InArgument x:TypeArguments="ui:WaitForReady" />
+                                </ui:Target.WaitForReady>
+                              </ui:Target>
+                            </ui:Click.Target>
+                          </ui:Click>
+                          <ui:Click AlterIfDisabled="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DelayBefore="3000" DisplayName="Click - Upload" sap:VirtualizedContainerService.HintSize="334,106" sap2010:WorkflowViewState.IdRef="Click_21" KeyModifiers="None" MouseButton="BTN_LEFT">
+                            <ui:Click.CursorPosition>
+                              <ui:CursorPosition Position="Center">
+                                <ui:CursorPosition.OffsetX>
+                                  <InArgument x:TypeArguments="x:Int32" />
+                                </ui:CursorPosition.OffsetX>
+                                <ui:CursorPosition.OffsetY>
+                                  <InArgument x:TypeArguments="x:Int32" />
+                                </ui:CursorPosition.OffsetY>
+                              </ui:CursorPosition>
+                            </ui:Click.CursorPosition>
+                            <ui:Click.Target>
+                              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="d8ff8e31-1935-4038-97c5-feb1f737f871" InformativeScreenshot="f95245246a5fe726365a60fcf00a88b1" Selector="&lt;webctrl tag='INPUT' type='image' tabindex='14' /&gt;&#xA;">
+                                <ui:Target.TimeoutMS>
+                                  <InArgument x:TypeArguments="x:Int32" />
+                                </ui:Target.TimeoutMS>
+                                <ui:Target.WaitForReady>
+                                  <InArgument x:TypeArguments="ui:WaitForReady" />
+                                </ui:Target.WaitForReady>
+                              </ui:Target>
+                            </ui:Click.Target>
+                          </ui:Click>
+                        </Sequence>
+                      </If.Else>
+                    </If>
+                  </Sequence>
+                </Sequence>
+              </If.Else>
+            </If>
+            <If Condition="[String.IsNullOrEmpty(bannerImagePath)]" DisplayName="If - Upload New Offers  " sap:VirtualizedContainerService.HintSize="682,52" sap2010:WorkflowViewState.IdRef="If_10">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <If.Then>
+                <Sequence DisplayName="" sap:VirtualizedContainerService.HintSize="300,80" sap2010:WorkflowViewState.IdRef="Sequence_19">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </Sequence>
+              </If.Then>
+              <If.Else>
+                <Sequence sap:VirtualizedContainerService.HintSize="492,795" sap2010:WorkflowViewState.IdRef="Sequence_16">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <Sequence DisplayName="Upload New Offers" sap:VirtualizedContainerService.HintSize="450,707" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click - New offers " sap:VirtualizedContainerService.HintSize="388,107" sap2010:WorkflowViewState.IdRef="Click_11" KeyModifiers="None" MouseButton="BTN_LEFT">
+                      <ui:Click.CursorPosition>
+                        <ui:CursorPosition Position="Center">
+                          <ui:CursorPosition.OffsetX>
+                            <InArgument x:TypeArguments="x:Int32" />
+                          </ui:CursorPosition.OffsetX>
+                          <ui:CursorPosition.OffsetY>
+                            <InArgument x:TypeArguments="x:Int32" />
+                          </ui:CursorPosition.OffsetY>
+                        </ui:CursorPosition>
+                      </ui:Click.CursorPosition>
+                      <ui:Click.Target>
+                        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="e2f4f0f8-afe0-4973-be90-ca913ab24746" InformativeScreenshot="1d92903bebc859a960c18e480f3dfd02" Selector="&lt;webctrl tag='INPUT' type='file' tabindex='15' /&gt;&#xA;">
+                          <ui:Target.TimeoutMS>
+                            <InArgument x:TypeArguments="x:Int32" />
+                          </ui:Target.TimeoutMS>
+                          <ui:Target.WaitForReady>
+                            <InArgument x:TypeArguments="ui:WaitForReady" />
+                          </ui:Target.WaitForReady>
+                        </ui:Target>
+                      </ui:Click.Target>
+                    </ui:Click>
+                    <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" DisplayName="Type Into - Banner Image " sap:VirtualizedContainerService.HintSize="388,155" sap2010:WorkflowViewState.IdRef="TypeInto_9" Text="[bannerImagePath]">
+                      <ui:TypeInto.Target>
+                        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="0c6c3e3c-4d5a-4603-bc22-42fe15ad1ff7" InformativeScreenshot="5bca6249e9a063561aafa923275eace6" Selector="&lt;wnd app='chrome.exe' cls='#32770' title='Open' /&gt;&#xA;&lt;wnd aaname='File name:' cls='Edit' /&gt;&#xA;">
+                          <ui:Target.TimeoutMS>
+                            <InArgument x:TypeArguments="x:Int32" />
+                          </ui:Target.TimeoutMS>
+                          <ui:Target.WaitForReady>
+                            <InArgument x:TypeArguments="ui:WaitForReady" />
+                          </ui:Target.WaitForReady>
+                        </ui:Target>
+                      </ui:TypeInto.Target>
+                    </ui:TypeInto>
+                    <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click - Open" sap:VirtualizedContainerService.HintSize="388,107" sap2010:WorkflowViewState.IdRef="Click_14" KeyModifiers="None" MouseButton="BTN_LEFT">
+                      <ui:Click.CursorPosition>
+                        <ui:CursorPosition Position="Center">
+                          <ui:CursorPosition.OffsetX>
+                            <InArgument x:TypeArguments="x:Int32" />
+                          </ui:CursorPosition.OffsetX>
+                          <ui:CursorPosition.OffsetY>
+                            <InArgument x:TypeArguments="x:Int32" />
+                          </ui:CursorPosition.OffsetY>
+                        </ui:CursorPosition>
+                      </ui:Click.CursorPosition>
+                      <ui:Click.Target>
+                        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="3be864c1-c33b-4654-9738-8f56345a0ed9" InformativeScreenshot="faa8740e3b3f8666583cc1a66dd9489e" Selector="&lt;wnd app='chrome.exe' cls='#32770' title='Open' /&gt;&#xA;&lt;wnd aaname='Open' cls='Button' /&gt;&#xA;">
+                          <ui:Target.TimeoutMS>
+                            <InArgument x:TypeArguments="x:Int32" />
+                          </ui:Target.TimeoutMS>
+                          <ui:Target.WaitForReady>
+                            <InArgument x:TypeArguments="ui:WaitForReady" />
+                          </ui:Target.WaitForReady>
+                        </ui:Target>
+                      </ui:Click.Target>
+                    </ui:Click>
+                    <ui:Click AlterIfDisabled="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DelayBefore="3000" DisplayName="Click - Upload" sap:VirtualizedContainerService.HintSize="388,107" sap2010:WorkflowViewState.IdRef="Click_17" KeyModifiers="None" MouseButton="BTN_LEFT">
+                      <ui:Click.CursorPosition>
+                        <ui:CursorPosition Position="Center">
+                          <ui:CursorPosition.OffsetX>
+                            <InArgument x:TypeArguments="x:Int32" />
+                          </ui:CursorPosition.OffsetX>
+                          <ui:CursorPosition.OffsetY>
+                            <InArgument x:TypeArguments="x:Int32" />
+                          </ui:CursorPosition.OffsetY>
+                        </ui:CursorPosition>
+                      </ui:Click.CursorPosition>
+                      <ui:Click.Target>
+                        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="d8ff8e31-1935-4038-97c5-feb1f737f871" InformativeScreenshot="f95245246a5fe726365a60fcf00a88b1" Selector="&lt;webctrl tag='INPUT' type='image' tabindex='16' /&gt;&#xA;">
+                          <ui:Target.TimeoutMS>
+                            <InArgument x:TypeArguments="x:Int32" />
+                          </ui:Target.TimeoutMS>
+                          <ui:Target.WaitForReady>
+                            <InArgument x:TypeArguments="ui:WaitForReady" />
+                          </ui:Target.WaitForReady>
+                        </ui:Target>
+                      </ui:Click.Target>
+                    </ui:Click>
+                  </Sequence>
+                </Sequence>
+              </If.Else>
+            </If>
+            <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" ContinueOnError="True" DisplayName="Type Into - Hot offers Valid to" sap:VirtualizedContainerService.HintSize="682,155" sap2010:WorkflowViewState.IdRef="TypeInto_10" Text="[DateTime.ParseExact(in_HotOfferValidTo,&quot;MM/dd/yyyy HH:mm:ss&quot;,System.Globalization.CultureInfo.InvariantCulture).ToString(&quot;dd/MM/yyyy&quot;)]">
+              <ui:TypeInto.Target>
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="8b43148f-7a15-4e4f-8989-7289ec3e0691" InformativeScreenshot="32c09a0af1800acd497ace019929d18e" Selector="&lt;webctrl tag='INPUT' type='text' tabindex='17' /&gt;">
+                  <ui:Target.TimeoutMS>
+                    <InArgument x:TypeArguments="x:Int32" />
+                  </ui:Target.TimeoutMS>
+                  <ui:Target.WaitForReady>
+                    <InArgument x:TypeArguments="ui:WaitForReady" />
+                  </ui:Target.WaitForReady>
+                </ui:Target>
+              </ui:TypeInto.Target>
+            </ui:TypeInto>
+            <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" ContinueOnError="True" DisplayName="Type Into - New offers Valid to" sap:VirtualizedContainerService.HintSize="682,155" sap2010:WorkflowViewState.IdRef="TypeInto_11" Text="[DateTime.ParseExact(in_NewOfferValidTo,&quot;MM/dd/yyyy HH:mm:ss&quot;,System.Globalization.CultureInfo.InvariantCulture).ToString(&quot;dd/MM/yyyy&quot;)]">
+              <ui:TypeInto.Target>
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="71828fe9-b485-4b78-b5f8-4618a0a49e62" InformativeScreenshot="f8fb9d576e736f2fea49baf3041d65a7" Selector="&lt;webctrl tag='INPUT' type='text' tabindex='18' /&gt;&#xA;">
+                  <ui:Target.TimeoutMS>
+                    <InArgument x:TypeArguments="x:Int32" />
+                  </ui:Target.TimeoutMS>
+                  <ui:Target.WaitForReady>
+                    <InArgument x:TypeArguments="ui:WaitForReady" />
+                  </ui:Target.WaitForReady>
+                </ui:Target>
+              </ui:TypeInto.Target>
+            </ui:TypeInto>
+            <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Use Browser Chrome: iSave" sap:VirtualizedContainerService.HintSize="682,298" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" ScopeGuid="b25cc6a5-1e1f-408d-8b49-fc73ab54ada2" Version="V2">
+              <uix:NApplicationCard.Body>
+                <ActivityAction x:TypeArguments="x:Object">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                  </ActivityAction.Argument>
+                  <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="450,81" sap2010:WorkflowViewState.IdRef="Sequence_22">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <If Condition="[in_offerType.Trim.Equals(&quot;Hot Offer&quot;) OrElse in_offerType.Trim.Equals(&quot;Special Offer&quot;)]" DisplayName="If - Hot offers" sap:VirtualizedContainerService.HintSize="410,856" sap2010:WorkflowViewState.IdRef="If_2">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <If.Then>
+                        <Sequence sap:VirtualizedContainerService.HintSize="376,337" sap2010:WorkflowViewState.IdRef="Sequence_31">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="334,52" sap2010:WorkflowViewState.IdRef="CommentOut_4">
+                            <ui:CommentOut.Body>
+                              <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="450,218" sap2010:WorkflowViewState.IdRef="Sequence_32">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <ui:Check ContinueOnError="{x:Null}" DelayAfter="{x:Null}" DelayBefore="{x:Null}" Action="Check" AlterIfDisabled="True" DisplayName="Check - Hot Offers 50%" sap:VirtualizedContainerService.HintSize="388,107" sap2010:WorkflowViewState.IdRef="Check_1">
+                                  <ui:Check.Target>
+                                    <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="218b0d33-4246-460e-8f35-b02daa710ded" InformativeScreenshot="48e4d5cfcbf63eb4f713217d1578228f" Selector="&lt;webctrl tag='INPUT' type='checkbox' tabindex='17' /&gt;&#xA;" WaitForReady="COMPLETE">
+                                      <ui:Target.TimeoutMS>
+                                        <InArgument x:TypeArguments="x:Int32" />
+                                      </ui:Target.TimeoutMS>
+                                    </ui:Target>
+                                  </ui:Check.Target>
+                                </ui:Check>
+                              </Sequence>
+                            </ui:CommentOut.Body>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </ui:CommentOut>
+                          <uix:NCheck Action="Check" AlterIfDisabled="True" DisplayName="Check/Uncheck 'Hot Offers 50%?'" sap:VirtualizedContainerService.HintSize="334,157" sap2010:WorkflowViewState.IdRef="NCheck_9" ScopeIdentifier="b25cc6a5-1e1f-408d-8b49-fc73ab54ada2" Version="V3">
+                            <uix:NCheck.Target>
+                              <uix:TargetAnchorable BrowserURL="https://isave.etihad.ae/isavesite.aspx" DesignTimeRectangle="308, 425, 20, 20" DesignTimeScaleFactor="1" ElementType="CheckBox" FriendlyName="'Checkbox'" FullSelectorArgument="&lt;webctrl tag='INPUT' type='checkbox' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='INPUT' type='checkbox' class='' aaname='' /&gt;" Guid="fff0feab-c54c-4e67-aa3c-1dd0e2e5b659" InformativeScreenshot="5f670422eba5dfedf3f4a9e663c5d56f.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='iSave' /&gt;" SearchSteps="FuzzySelector" Version="V2" Visibility="Interactive">
+                                <uix:TargetAnchorable.Anchors>
+                                  <scg:List x:TypeArguments="uix:ITarget" Capacity="4">
+                                    <uix:Target CvTextArea="206, 425, 99, 13" CvTextArgument="Hot Offers 50%?" CvType="Text" DesignTimeRectangle="208, 424, 97, 16" FriendlyName="'Hot Offers 50%?'" FullSelectorArgument="&lt;webctrl css-selector='body&amp;gt;form&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;b' idx='6' tag='B' /&gt;" FuzzySelectorArgument="&lt;webctrl type='' class='' tag='B' aaname='Hot Offers 50%?' check:innerText='Hot Offers 50%?' /&gt;" ImageBase64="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" SearchSteps="FuzzySelector, Image, CV" />
+                                  </scg:List>
+                                </uix:TargetAnchorable.Anchors>
+                              </uix:TargetAnchorable>
+                            </uix:NCheck.Target>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </uix:NCheck>
+                        </Sequence>
+                      </If.Then>
+                      <If.Else>
+                        <Sequence sap:VirtualizedContainerService.HintSize="376,337" sap2010:WorkflowViewState.IdRef="Sequence_30">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <uix:NCheck Action="Uncheck" AlterIfDisabled="True" DisplayName="Check/Uncheck 'Hot Offers 50%?'" sap:VirtualizedContainerService.HintSize="334,157" sap2010:WorkflowViewState.IdRef="NCheck_8" ScopeIdentifier="b25cc6a5-1e1f-408d-8b49-fc73ab54ada2" Version="V3">
+                            <uix:NCheck.Target>
+                              <uix:TargetAnchorable BrowserURL="https://isave.etihad.ae/isavesite.aspx" DesignTimeRectangle="308, 425, 20, 20" DesignTimeScaleFactor="1" ElementType="CheckBox" FriendlyName="'Checkbox'" FullSelectorArgument="&lt;webctrl tag='INPUT' type='checkbox' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='INPUT' type='checkbox' class='' aaname='' /&gt;" Guid="2f989d0f-09a1-4d98-a4b3-fadae65263c6" InformativeScreenshot="5f670422eba5dfedf3f4a9e663c5d56f.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='iSave' /&gt;" SearchSteps="FuzzySelector" Version="V2" Visibility="Interactive">
+                                <uix:TargetAnchorable.Anchors>
+                                  <scg:List x:TypeArguments="uix:ITarget" Capacity="4">
+                                    <uix:Target CvTextArea="206, 425, 99, 13" CvTextArgument="Hot Offers 50%?" CvType="Text" DesignTimeRectangle="208, 424, 97, 16" FriendlyName="'Hot Offers 50%?'" FullSelectorArgument="&lt;webctrl css-selector='body&amp;gt;form&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;b' idx='6' tag='B' /&gt;" FuzzySelectorArgument="&lt;webctrl type='' class='' tag='B' aaname='Hot Offers 50%?' check:innerText='Hot Offers 50%?' /&gt;" ImageBase64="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" SearchSteps="FuzzySelector, Image, CV" />
+                                  </scg:List>
+                                </uix:TargetAnchorable.Anchors>
+                              </uix:TargetAnchorable>
+                            </uix:NCheck.Target>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </uix:NCheck>
+                          <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="334,52" sap2010:WorkflowViewState.IdRef="CommentOut_5">
+                            <ui:CommentOut.Body>
+                              <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="450,218" sap2010:WorkflowViewState.IdRef="Sequence_33">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <ui:Check ContinueOnError="{x:Null}" DelayAfter="{x:Null}" DelayBefore="{x:Null}" Action="Uncheck" AlterIfDisabled="True" DisplayName="Check - Hot Offers 50%" sap:VirtualizedContainerService.HintSize="388,107" sap2010:WorkflowViewState.IdRef="Check_2">
+                                  <ui:Check.Target>
+                                    <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="218b0d33-4246-460e-8f35-b02daa710ded" InformativeScreenshot="48e4d5cfcbf63eb4f713217d1578228f" Selector="&lt;webctrl tag='INPUT' type='checkbox' tabindex='17' /&gt;&#xA;" WaitForReady="COMPLETE">
+                                      <ui:Target.TimeoutMS>
+                                        <InArgument x:TypeArguments="x:Int32" />
+                                      </ui:Target.TimeoutMS>
+                                    </ui:Target>
+                                  </ui:Check.Target>
+                                </ui:Check>
+                              </Sequence>
+                            </ui:CommentOut.Body>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </ui:CommentOut>
+                        </Sequence>
+                      </If.Else>
+                    </If>
+                    <If Condition="[in_offerType.Trim.Equals(&quot;New Offer&quot;)]" DisplayName=" If - New offer Valid to" sap:VirtualizedContainerService.HintSize="410,856" sap2010:WorkflowViewState.IdRef="If_3">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <If.Then>
+                        <Sequence sap:VirtualizedContainerService.HintSize="376,337" sap2010:WorkflowViewState.IdRef="Sequence_28">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <uix:NCheck Action="Check" AlterIfDisabled="True" DisplayName="Check/Uncheck 'New Offers?'" sap:VirtualizedContainerService.HintSize="334,157" sap2010:WorkflowViewState.IdRef="NCheck_7" ScopeIdentifier="b25cc6a5-1e1f-408d-8b49-fc73ab54ada2" Version="V3">
+                            <uix:NCheck.Target>
+                              <uix:TargetAnchorable BrowserURL="https://isave.etihad.ae/isavesite.aspx" CvElementArea="282, 469, 23, 23" CvType="CheckBox" DesignTimeRectangle="284, 470, 20, 20" DesignTimeScaleFactor="1" ElementType="CheckBox" FriendlyName="'Checkbox'" FullSelectorArgument="&lt;webctrl name='ctl00$cphiSaveCard$chkLeftImage' tag='INPUT' type='checkbox' /&gt;" FuzzySelectorArgument="&lt;webctrl name='ctl00$cphiSaveCard$chkLeftImage' tag='INPUT' type='checkbox' class='' aaname='' /&gt;" Guid="ef971182-e22c-41fa-9c04-fc34ad445a01" InformativeScreenshot="bb6a8e9c0e513491970c195095f416e0.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='iSave' /&gt;" SearchSteps="FuzzySelector, CV" Version="V2" Visibility="Interactive">
+                                <uix:TargetAnchorable.Anchors>
+                                  <scg:List x:TypeArguments="uix:ITarget" Capacity="4">
+                                    <uix:Target CvTextArea="207, 469, 75, 14" CvTextArgument="New Offers?" CvType="Text" DesignTimeRectangle="208, 469, 74, 16" FriendlyName="'New Offers?'" FullSelectorArgument="&lt;webctrl css-selector='body&amp;gt;form&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;b' idx='7' tag='B' /&gt;" FuzzySelectorArgument="&lt;webctrl type='' class='' tag='B' aaname='New Offers?' check:innerText='New Offers?' /&gt;" ImageBase64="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" SearchSteps="FuzzySelector, Image, CV" />
+                                  </scg:List>
+                                </uix:TargetAnchorable.Anchors>
+                              </uix:TargetAnchorable>
+                            </uix:NCheck.Target>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </uix:NCheck>
+                          <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="334,52" sap2010:WorkflowViewState.IdRef="CommentOut_6">
+                            <ui:CommentOut.Body>
+                              <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="450,218" sap2010:WorkflowViewState.IdRef="Sequence_34">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <ui:Check ContinueOnError="{x:Null}" DelayAfter="{x:Null}" DelayBefore="{x:Null}" Action="Check" AlterIfDisabled="True" DisplayName="Check - New Offers" sap:VirtualizedContainerService.HintSize="388,107" sap2010:WorkflowViewState.IdRef="Check_3">
+                                  <ui:Check.Target>
+                                    <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="3ff046c6-a21c-444d-b030-ac056a607a3e" InformativeScreenshot="151bf47b862e7e2cecf73d6ee4fa0136" Selector="&lt;webctrl tag='INPUT' type='checkbox' tabindex='18' /&gt;&#xA;">
+                                      <ui:Target.TimeoutMS>
+                                        <InArgument x:TypeArguments="x:Int32" />
+                                      </ui:Target.TimeoutMS>
+                                      <ui:Target.WaitForReady>
+                                        <InArgument x:TypeArguments="ui:WaitForReady" />
+                                      </ui:Target.WaitForReady>
+                                    </ui:Target>
+                                  </ui:Check.Target>
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                </ui:Check>
+                              </Sequence>
+                            </ui:CommentOut.Body>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </ui:CommentOut>
+                        </Sequence>
+                      </If.Then>
+                      <If.Else>
+                        <Sequence sap:VirtualizedContainerService.HintSize="376,337" sap2010:WorkflowViewState.IdRef="Sequence_29">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <uix:NCheck Action="Uncheck" AlterIfDisabled="True" DisplayName="Check/Uncheck 'New Offers?'" sap:VirtualizedContainerService.HintSize="334,157" sap2010:WorkflowViewState.IdRef="NCheck_6" ScopeIdentifier="b25cc6a5-1e1f-408d-8b49-fc73ab54ada2" Version="V3">
+                            <uix:NCheck.Target>
+                              <uix:TargetAnchorable BrowserURL="https://isave.etihad.ae/isavesite.aspx" CvElementArea="282, 469, 23, 23" CvType="CheckBox" DesignTimeRectangle="284, 470, 20, 20" DesignTimeScaleFactor="1" ElementType="CheckBox" FriendlyName="'Checkbox'" FullSelectorArgument="&lt;webctrl name='ctl00$cphiSaveCard$chkLeftImage' tag='INPUT' type='checkbox' /&gt;" FuzzySelectorArgument="&lt;webctrl name='ctl00$cphiSaveCard$chkLeftImage' tag='INPUT' type='checkbox' class='' aaname='' /&gt;" Guid="1e308eeb-dbe2-4d34-89f8-29adf0ca14e1" InformativeScreenshot="bb6a8e9c0e513491970c195095f416e0.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='iSave' /&gt;" SearchSteps="FuzzySelector, CV" Version="V2" Visibility="Interactive">
+                                <uix:TargetAnchorable.Anchors>
+                                  <scg:List x:TypeArguments="uix:ITarget" Capacity="4">
+                                    <uix:Target CvTextArea="207, 469, 75, 14" CvTextArgument="New Offers?" CvType="Text" DesignTimeRectangle="208, 469, 74, 16" FriendlyName="'New Offers?'" FullSelectorArgument="&lt;webctrl css-selector='body&amp;gt;form&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;b' idx='7' tag='B' /&gt;" FuzzySelectorArgument="&lt;webctrl type='' class='' tag='B' aaname='New Offers?' check:innerText='New Offers?' /&gt;" ImageBase64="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" SearchSteps="FuzzySelector, Image, CV" />
+                                  </scg:List>
+                                </uix:TargetAnchorable.Anchors>
+                              </uix:TargetAnchorable>
+                            </uix:NCheck.Target>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </uix:NCheck>
+                          <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="334,52" sap2010:WorkflowViewState.IdRef="CommentOut_7">
+                            <ui:CommentOut.Body>
+                              <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="450,163" sap2010:WorkflowViewState.IdRef="Sequence_35">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <ui:Check ContinueOnError="{x:Null}" DelayAfter="{x:Null}" DelayBefore="{x:Null}" Action="Uncheck" AlterIfDisabled="True" DisplayName="Check - New Offers" sap:VirtualizedContainerService.HintSize="388,52" sap2010:WorkflowViewState.IdRef="Check_4">
+                                  <ui:Check.Target>
+                                    <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="3ff046c6-a21c-444d-b030-ac056a607a3e" InformativeScreenshot="151bf47b862e7e2cecf73d6ee4fa0136" Selector="&lt;webctrl tag='INPUT' type='checkbox' tabindex='18' /&gt;&#xA;">
+                                      <ui:Target.TimeoutMS>
+                                        <InArgument x:TypeArguments="x:Int32" />
+                                      </ui:Target.TimeoutMS>
+                                      <ui:Target.WaitForReady>
+                                        <InArgument x:TypeArguments="ui:WaitForReady" />
+                                      </ui:Target.WaitForReady>
+                                    </ui:Target>
+                                  </ui:Check.Target>
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                </ui:Check>
+                              </Sequence>
+                            </ui:CommentOut.Body>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </ui:CommentOut>
+                        </Sequence>
+                      </If.Else>
+                    </If>
+                    <uix:NCheck Action="Check" AlterIfDisabled="True" DisplayName="Check/Uncheck 'unchecked'" sap:VirtualizedContainerService.HintSize="410,157" sap2010:WorkflowViewState.IdRef="NCheck_3" ScopeIdentifier="b25cc6a5-1e1f-408d-8b49-fc73ab54ada2" Version="V3">
+                      <uix:NCheck.Target>
+                        <uix:TargetAnchorable BrowserURL="https://isave.etihad.ae/isavesite.aspx" CvElementArea="446, 460, 23, 24" CvType="CheckBox" DesignTimeRectangle="448, 462, 20, 20" DesignTimeScaleFactor="1" ElementType="CheckBox" FriendlyName="'Checkbox'" FullSelectorArgument="&lt;webctrl css-selector='body&amp;gt;form&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;table' idx='3' tag='TABLE' /&gt;&lt;webctrl name='ctl00$cphiSaveCard$LBLocation$7' tableRow='2' tag='INPUT' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl name='ctl00$cphiSaveCard$LBLocation$7' type='checkbox' tag='INPUT' class='' aaname='Worldwide' /&gt;" Guid="98850a08-68fa-4f94-9ef4-44b59ba8c7c6" InformativeScreenshot="55ba5ae20d742803cd5328ee717efee9.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='iSave' /&gt;" SearchSteps="FuzzySelector" Version="V2" Visibility="Interactive">
+                          <uix:TargetAnchorable.Anchors>
+                            <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                              <uix:Target CvTextArea="471, 461, 77, 15" CvTextArgument="Worldwide" CvType="Text" DesignTimeRectangle="473, 460, 74, 19" ElementType="Text" FriendlyName="'unchecked'" FullSelectorArgument="&lt;webctrl css-selector='body&amp;gt;form&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;table' idx='3' tag='TABLE' /&gt;&lt;webctrl aaname='Worldwide' tableRow='2' tag='LABEL' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl aaname='Worldwide' type='' tag='LABEL' class='' check:innerText='Worldwide' /&gt;" ImageBase64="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" SearchSteps="Selector, CV" />
+                            </scg:List>
+                          </uix:TargetAnchorable.Anchors>
+                        </uix:TargetAnchorable>
+                      </uix:NCheck.Target>
+                    </uix:NCheck>
+                    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="410,52" sap2010:WorkflowViewState.IdRef="CommentOut_1">
+                      <ui:CommentOut.Body>
+                        <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="450,218" sap2010:WorkflowViewState.IdRef="Sequence_23">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <ui:Check ContinueOnError="{x:Null}" DelayAfter="{x:Null}" DelayBefore="{x:Null}" Action="Check" AlterIfDisabled="True" DisplayName="Check - Worldwide" sap:VirtualizedContainerService.HintSize="388,107" sap2010:WorkflowViewState.IdRef="Check_5">
+                            <ui:Check.Target>
+                              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="34c860f6-f076-4bbb-8066-cc1752172df2" InformativeScreenshot="06947ee0925a4c99b89f5a678937a793" Selector="&lt;webctrl tag='INPUT' type='checkbox' aaname='Worldwide' /&gt;&#xA;">
+                                <ui:Target.TimeoutMS>
+                                  <InArgument x:TypeArguments="x:Int32" />
+                                </ui:Target.TimeoutMS>
+                                <ui:Target.WaitForReady>
+                                  <InArgument x:TypeArguments="ui:WaitForReady" />
+                                </ui:Target.WaitForReady>
+                              </ui:Target>
+                            </ui:Check.Target>
+                          </ui:Check>
+                        </Sequence>
+                      </ui:CommentOut.Body>
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                    </ui:CommentOut>
+                    <If Condition="[in_IsActive.Trim.Equals(&quot;Yes&quot;) OrElse in_IsActive.Trim.Equals(&quot;True&quot;)]" DisplayName="If - Is Active" sap:VirtualizedContainerService.HintSize="410,599" sap2010:WorkflowViewState.IdRef="If_4">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <If.Then>
+                        <Sequence sap:VirtualizedContainerService.HintSize="300,80" sap2010:WorkflowViewState.IdRef="Sequence_24">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <uix:NCheck Action="Check" AlterIfDisabled="True" DisplayName="Check/Uncheck 'Is Active'" sap:VirtualizedContainerService.HintSize="486,157" sap2010:WorkflowViewState.IdRef="NCheck_4" ScopeIdentifier="b25cc6a5-1e1f-408d-8b49-fc73ab54ada2" Version="V3">
+                            <uix:NCheck.Target>
+                              <uix:TargetAnchorable BrowserURL="https://isave.etihad.ae/isavesite.aspx" CvElementArea="260, 545, 23, 23" CvType="CheckBox" DesignTimeRectangle="262, 547, 20, 20" DesignTimeScaleFactor="1" ElementType="CheckBox" FriendlyName="'Checkbox'" FullSelectorArgument="&lt;webctrl name='ctl00$cphiSaveCard$chkActive' tag='INPUT' type='checkbox' /&gt;" FuzzySelectorArgument="&lt;webctrl name='ctl00$cphiSaveCard$chkActive' tag='INPUT' type='checkbox' class='' aaname='' /&gt;" Guid="df0c76f1-867d-430a-ae4c-60f7c33ef6c0" ImageBase64="" InformativeScreenshot="5393c6e01d41575800d0c5ea62a5b46b.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='iSave' /&gt;" SearchSteps="Selector, FuzzySelector, CV" Version="V2" Visibility="Interactive">
+                                <uix:TargetAnchorable.Anchors>
+                                  <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                                    <uix:Target CvTextArea="206, 547, 54, 14" CvTextArgument="Is Active" CvType="Text" DesignTimeRectangle="208, 546, 51, 16" FriendlyName="'Is Active'" FullSelectorArgument="&lt;webctrl css-selector='body&amp;gt;form&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;b' idx='9' tag='B' /&gt;" FuzzySelectorArgument="&lt;webctrl type='' class='' tag='B' aaname='Is Active' check:innerText='Is Active' /&gt;" ImageBase64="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" SearchSteps="FuzzySelector, Image, CV" />
+                                  </scg:List>
+                                </uix:TargetAnchorable.Anchors>
+                              </uix:TargetAnchorable>
+                            </uix:NCheck.Target>
+                          </uix:NCheck>
+                          <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="486,297" sap2010:WorkflowViewState.IdRef="CommentOut_2">
+                            <ui:CommentOut.Body>
+                              <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="450,218" sap2010:WorkflowViewState.IdRef="Sequence_25">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <ui:Check ContinueOnError="{x:Null}" DelayAfter="{x:Null}" DelayBefore="{x:Null}" Action="Check" AlterIfDisabled="True" DisplayName="Check - IsActive" sap:VirtualizedContainerService.HintSize="388,107" sap2010:WorkflowViewState.IdRef="Check_6">
+                                  <ui:Check.Target>
+                                    <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="24d270b6-1e5f-43b4-8f83-eb790a6f1a6c" InformativeScreenshot="4a63c8520f8ebc42c4ece2020d762cd2" Selector="&lt;webctrl tag='INPUT' type='checkbox' name='ctl00$cphiSaveCard$chkActive' tabindex='19' /&gt;&#xA;">
+                                      <ui:Target.TimeoutMS>
+                                        <InArgument x:TypeArguments="x:Int32" />
+                                      </ui:Target.TimeoutMS>
+                                      <ui:Target.WaitForReady>
+                                        <InArgument x:TypeArguments="ui:WaitForReady" />
+                                      </ui:Target.WaitForReady>
+                                    </ui:Target>
+                                  </ui:Check.Target>
+                                </ui:Check>
+                              </Sequence>
+                            </ui:CommentOut.Body>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </ui:CommentOut>
+                        </Sequence>
+                      </If.Then>
+                      <If.Else>
+                        <Sequence sap:VirtualizedContainerService.HintSize="376,337" sap2010:WorkflowViewState.IdRef="Sequence_26">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <uix:NCheck Action="Uncheck" AlterIfDisabled="True" DisplayName="Check/Uncheck 'Is Active'" sap:VirtualizedContainerService.HintSize="334,157" sap2010:WorkflowViewState.IdRef="NCheck_5" ScopeIdentifier="b25cc6a5-1e1f-408d-8b49-fc73ab54ada2" Version="V3">
+                            <uix:NCheck.Target>
+                              <uix:TargetAnchorable BrowserURL="https://isave.etihad.ae/isavesite.aspx" CvElementArea="260, 545, 23, 23" CvType="CheckBox" DesignTimeRectangle="262, 547, 20, 20" DesignTimeScaleFactor="1" ElementType="CheckBox" FriendlyName="'Checkbox'" FullSelectorArgument="&lt;webctrl name='ctl00$cphiSaveCard$chkActive' tag='INPUT' type='checkbox' /&gt;" FuzzySelectorArgument="&lt;webctrl name='ctl00$cphiSaveCard$chkActive' tag='INPUT' type='checkbox' class='' aaname='' /&gt;" Guid="8d9ed11c-3714-4f10-abd0-9fffadbf4059" InformativeScreenshot="5393c6e01d41575800d0c5ea62a5b46b.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='iSave' /&gt;" SearchSteps="FuzzySelector, CV" Version="V2" Visibility="Interactive">
+                                <uix:TargetAnchorable.Anchors>
+                                  <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                                    <uix:Target CvTextArea="206, 547, 54, 14" CvTextArgument="Is Active" CvType="Text" DesignTimeRectangle="208, 546, 51, 16" FriendlyName="'Is Active'" FullSelectorArgument="&lt;webctrl css-selector='body&amp;gt;form&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;b' idx='9' tag='B' /&gt;" FuzzySelectorArgument="&lt;webctrl type='' class='' tag='B' aaname='Is Active' check:innerText='Is Active' /&gt;" ImageBase64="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" SearchSteps="FuzzySelector, Image, CV" />
+                                  </scg:List>
+                                </uix:TargetAnchorable.Anchors>
+                              </uix:TargetAnchorable>
+                            </uix:NCheck.Target>
+                          </uix:NCheck>
+                          <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="334,52" sap2010:WorkflowViewState.IdRef="CommentOut_3">
+                            <ui:CommentOut.Body>
+                              <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="450,218" sap2010:WorkflowViewState.IdRef="Sequence_27">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <ui:Check ContinueOnError="{x:Null}" DelayAfter="{x:Null}" DelayBefore="{x:Null}" Action="Uncheck" AlterIfDisabled="True" DisplayName="Check - IsActive" sap:VirtualizedContainerService.HintSize="388,107" sap2010:WorkflowViewState.IdRef="Check_7">
+                                  <ui:Check.Target>
+                                    <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="24d270b6-1e5f-43b4-8f83-eb790a6f1a6c" InformativeScreenshot="4a63c8520f8ebc42c4ece2020d762cd2" Selector="&lt;webctrl tag='INPUT' type='checkbox' name='ctl00$cphiSaveCard$chkActive' tabindex='19' /&gt;&#xA;">
+                                      <ui:Target.TimeoutMS>
+                                        <InArgument x:TypeArguments="x:Int32" />
+                                      </ui:Target.TimeoutMS>
+                                      <ui:Target.WaitForReady>
+                                        <InArgument x:TypeArguments="ui:WaitForReady" />
+                                      </ui:Target.WaitForReady>
+                                    </ui:Target>
+                                  </ui:Check.Target>
+                                </ui:Check>
+                              </Sequence>
+                            </ui:CommentOut.Body>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </ui:CommentOut>
+                        </Sequence>
+                      </If.Else>
+                    </If>
+                  </Sequence>
+                </ActivityAction>
+              </uix:NApplicationCard.Body>
+              <uix:NApplicationCard.TargetApp>
+                <uix:TargetApp Area="-8, -8, 1382, 744" BrowserType="Chrome" IconBase64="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" InformativeScreenshot="a56554af494d2db9d480c232c8087947.jpg" Selector="&lt;html app='chrome.exe' title='iSave' /&gt;" Title="iSave" Url="https://isave.etihad.ae/isavesite.aspx" />
+              </uix:NApplicationCard.TargetApp>
+            </uix:NApplicationCard>
+            <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click - Submit" sap:VirtualizedContainerService.HintSize="682,107" sap2010:WorkflowViewState.IdRef="Click_22" KeyModifiers="None" MouseButton="BTN_LEFT">
+              <ui:Click.CursorPosition>
+                <ui:CursorPosition Position="Center">
+                  <ui:CursorPosition.OffsetX>
+                    <InArgument x:TypeArguments="x:Int32" />
+                  </ui:CursorPosition.OffsetX>
+                  <ui:CursorPosition.OffsetY>
+                    <InArgument x:TypeArguments="x:Int32" />
+                  </ui:CursorPosition.OffsetY>
+                </ui:CursorPosition>
+              </ui:Click.CursorPosition>
+              <ui:Click.Target>
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="4b80501b-8b24-4840-b35b-6117e860ac93" InformativeScreenshot="d53369206a121daa7adad592adf33030" Selector="&lt;webctrl tag='INPUT' type='image' tabindex='20' /&gt;&#xA;">
+                  <ui:Target.TimeoutMS>
+                    <InArgument x:TypeArguments="x:Int32" />
+                  </ui:Target.TimeoutMS>
+                  <ui:Target.WaitForReady>
+                    <InArgument x:TypeArguments="ui:WaitForReady" />
+                  </ui:Target.WaitForReady>
+                </ui:Target>
+              </ui:Click.Target>
+            </ui:Click>
+            <ui:UiElementExists DisplayName="Element Exists - Final Submit" Exists="[finalSubmit]" sap:VirtualizedContainerService.HintSize="682,107" sap2010:WorkflowViewState.IdRef="UiElementExists_1">
+              <ui:UiElementExists.Target>
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="873f3eaa-f68c-4778-9e91-7a0d4c1102a0" InformativeScreenshot="19194aa3bba21e3046f1966e11fcc09f" Selector="&lt;wnd app='chrome.exe' cls='Chrome_WidgetWin_1' title='iSave - Google Chrome' /&gt;&lt;ctrl name='isave.etihad.ae says' role='dialog' /&gt;&lt;ctrl name='Do you want to submit' role='text' /&gt;">
+                  <ui:Target.TimeoutMS>
+                    <InArgument x:TypeArguments="x:Int32" />
+                  </ui:Target.TimeoutMS>
+                  <ui:Target.WaitForReady>
+                    <InArgument x:TypeArguments="ui:WaitForReady" />
+                  </ui:Target.WaitForReady>
+                </ui:Target>
+              </ui:UiElementExists.Target>
+            </ui:UiElementExists>
+            <If Condition="[finalSubmit]" DisplayName="If - Final Submit" sap:VirtualizedContainerService.HintSize="682,289" sap2010:WorkflowViewState.IdRef="If_11">
+              <If.Then>
+                <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DelayMS="5000" DisplayName="Click 'push button  OK'" sap:VirtualizedContainerService.HintSize="334,107" sap2010:WorkflowViewState.IdRef="Click_23" KeyModifiers="None" MouseButton="BTN_LEFT">
+                  <ui:Click.CursorPosition>
+                    <ui:CursorPosition Position="Center">
+                      <ui:CursorPosition.OffsetX>
+                        <InArgument x:TypeArguments="x:Int32" />
+                      </ui:CursorPosition.OffsetX>
+                      <ui:CursorPosition.OffsetY>
+                        <InArgument x:TypeArguments="x:Int32" />
+                      </ui:CursorPosition.OffsetY>
+                    </ui:CursorPosition>
+                  </ui:Click.CursorPosition>
+                  <ui:Click.Target>
+                    <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="a50d6a47-4789-4c60-90f0-e425aa423ca8" InformativeScreenshot="5cd98f44f4e5d3667271a810d7550750" Selector="&lt;wnd app='chrome.exe' cls='Chrome_WidgetWin_1' title='iSave - Google Chrome' /&gt;&#xA;&lt;ctrl name='isave.etihad.ae says' role='dialog' /&gt;&#xA;&lt;ctrl name='OK' role='push button' /&gt;&#xA;">
+                      <ui:Target.TimeoutMS>
+                        <InArgument x:TypeArguments="x:Int32" />
+                      </ui:Target.TimeoutMS>
+                      <ui:Target.WaitForReady>
+                        <InArgument x:TypeArguments="ui:WaitForReady" />
+                      </ui:Target.WaitForReady>
+                    </ui:Target>
+                  </ui:Click.Target>
+                </ui:Click>
+              </If.Then>
+              <If.Else>
+                <Sequence DisplayName="" sap2010:WorkflowViewState.IdRef="Sequence_20" />
+              </If.Else>
+            </If>
+            <ui:UiElementExists DisplayName="Element Exists - Submit" Exists="[submit]" sap:VirtualizedContainerService.HintSize="682,107" sap2010:WorkflowViewState.IdRef="UiElementExists_2">
+              <ui:UiElementExists.Target>
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="5a33741d-0e08-4c07-9514-0f65ae2b1c6e" InformativeScreenshot="d53369206a121daa7adad592adf33030" Selector="&lt;webctrl id='ctl00_cphiSaveCard_btnSubmit' tag='INPUT' type='image' /&gt;" TimeoutMS="3000">
+                  <ui:Target.WaitForReady>
+                    <InArgument x:TypeArguments="ui:WaitForReady" />
+                  </ui:Target.WaitForReady>
+                </ui:Target>
+              </ui:UiElementExists.Target>
+            </ui:UiElementExists>
+            <If Condition="[submit]" DisplayName="If - Submit" sap:VirtualizedContainerService.HintSize="682,289" sap2010:WorkflowViewState.IdRef="If_12">
+              <If.Then>
+                <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" ContinueOnError="True" DisplayName="Click -Back" sap:VirtualizedContainerService.HintSize="334,107" sap2010:WorkflowViewState.IdRef="Click_18" KeyModifiers="None" MouseButton="BTN_LEFT">
+                  <ui:Click.CursorPosition>
+                    <ui:CursorPosition Position="Center">
+                      <ui:CursorPosition.OffsetX>
+                        <InArgument x:TypeArguments="x:Int32" />
+                      </ui:CursorPosition.OffsetX>
+                      <ui:CursorPosition.OffsetY>
+                        <InArgument x:TypeArguments="x:Int32" />
+                      </ui:CursorPosition.OffsetY>
+                    </ui:CursorPosition>
+                  </ui:Click.CursorPosition>
+                  <ui:Click.Target>
+                    <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="3579bdef-3d73-4b11-af70-a86a6a8a6c17" InformativeScreenshot="a55ba9e8202ea1a62927afac5e0c3308" Selector="&lt;webctrl id='ctl00_cphiSaveCard_btnBack' tag='INPUT' type='image' /&gt;">
+                      <ui:Target.TimeoutMS>
+                        <InArgument x:TypeArguments="x:Int32" />
+                      </ui:Target.TimeoutMS>
+                      <ui:Target.WaitForReady>
+                        <InArgument x:TypeArguments="ui:WaitForReady" />
+                      </ui:Target.WaitForReady>
+                    </ui:Target>
+                  </ui:Click.Target>
+                </ui:Click>
+              </If.Then>
+              <If.Else>
+                <Sequence DisplayName="" sap2010:WorkflowViewState.IdRef="Sequence_21" />
+              </If.Else>
+            </If>
+            <Assign DisplayName="Assign  - Status" sap:VirtualizedContainerService.HintSize="682,82" sap2010:WorkflowViewState.IdRef="Assign_2">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[out_Status]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">Offer Created Successfully</InArgument>
+              </Assign.Value>
+            </Assign>
+            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke Logging_LogMessage workflow" sap:VirtualizedContainerService.HintSize="682,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_4" UnSafe="False" WorkflowFileName="Modules\Logging\Logging_LogMessage.xaml">
+              <ui:InvokeWorkflowFile.Arguments>
+                <InArgument x:TypeArguments="x:String" x:Key="in_LogFilePath">[in_LogFilePath]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_Message">Offer Added Successfully</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_Type">Trace</InArgument>
+              </ui:InvokeWorkflowFile.Arguments>
+            </ui:InvokeWorkflowFile>
+          </Sequence>
+        </ActivityAction>
+      </ui:BrowserScope.Body>
+    </ui:BrowserScope>
+  </Sequence>
+</Activity>

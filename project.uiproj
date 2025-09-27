@@ -1,0 +1,6 @@
+{
+  "Name": "UpdateiSaveDataFromSharepointList",
+  "ProjectType": "Process",
+  "Description": "This process will retrieve the changed details from a SharePoint list and update iSave through the existing admin pages.",
+  "MainFile": "Main.xaml"
+}

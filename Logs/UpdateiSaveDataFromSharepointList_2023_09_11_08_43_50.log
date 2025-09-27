@@ -1,0 +1,22 @@
+﻿08:43:50             Trace  -------> Log File Created
+08:43:50             Trace  -------> Checking for files in C:\Users\EYNDSouza\Documents\Etihad Process\UpdateiSaveDataFromSharepointList\UpdateiSaveDataFromSharepointList\Data\Input\ Path
+08:43:52             Trace  -------> Opening applications...
+08:43:52             Trace  -------> Getting isave offer master list from share point list
+08:43:55             Trace  -------> Login to iSave application
+08:44:08             Trace  -------> Fetching Credentials for : iSave_Cred
+08:44:18             Trace  -------> Login to iSave application completed succesfully
+08:44:19             Trace  -------> Getting bot logs list from share point list
+08:44:21             Trace  -------> Getting bot logs list from share point list
+08:44:24             Trace  -------> Updating offer
+08:45:27             Trace  -------> Checking for files in C:\Users\EYNDSouza\Documents\Etihad Process\UpdateiSaveDataFromSharepointList\UpdateiSaveDataFromSharepointList\Data\Input\ Path
+08:46:36             Trace  -------> Offer Updated Successfully
+08:46:37             Trace  -------> Updating Bot Logs
+08:46:40             Trace  -------> Bot Log added for the offer ID OFF1150
+08:46:40             Trace  -------> Getting bot logs list from share point list
+08:46:43             Trace  -------> Adding offer
+08:47:13             Trace  -------> Checking for files in C:\Users\EYNDSouza\Documents\Etihad Process\UpdateiSaveDataFromSharepointList\UpdateiSaveDataFromSharepointList\Data\Input\ Path
+08:47:13             Trace  -------> Deleting the files in from C:\Users\EYNDSouza\Documents\Etihad Process\UpdateiSaveDataFromSharepointList\UpdateiSaveDataFromSharepointList\Data\Input\ Path
+08:47:13             Trace  -------> Downloading Offer images
+08:47:34             Trace  -------> Login to iSave application
+08:47:37             Trace  -------> Fetching Credentials for : iSave_Cred
+08:47:48             Trace  -------> Login to iSave application completed succesfully

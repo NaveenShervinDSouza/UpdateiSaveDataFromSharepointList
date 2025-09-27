@@ -1,0 +1,23 @@
+﻿16:01:51             Trace  -------> Log File Created
+16:01:52             Trace  -------> Checking for files in C:\Users\EYNDSouza\Documents\Etihad Process\UpdateiSaveDataFromSharepointList\UpdateiSaveDataFromSharepointList\Data\Input\ Path
+16:01:53             Trace  -------> Opening applications...
+16:01:53             Trace  -------> Getting isave offer master list from share point list
+16:02:17             Trace  -------> Login to iSave application
+16:02:59             Trace  -------> Fetching Credentials for : iSave_Cred
+16:03:00             Trace  -------> Login to iSave application completed succesfully
+16:03:03             Trace  -------> Getting bot logs list from share point list
+16:08:20             Trace  -------> Adding offer
+16:08:55             Trace  -------> Checking for files in C:\Users\EYNDSouza\Documents\Etihad Process\UpdateiSaveDataFromSharepointList\UpdateiSaveDataFromSharepointList\Data\Input\ Path
+16:08:56             Trace  -------> Downloading Offer images
+16:10:54             Trace  -------> Offer Added Successfully
+16:10:55             Trace  -------> Updating Bot Logs
+16:10:59             Trace  -------> Bot Log added for the offer ID 20% discount on Term Fee, registration free and monthly payment option.
+16:11:01             Trace  -------> Getting bot logs list from share point list
+16:18:50             Trace  -------> Adding offer
+16:19:24             Trace  -------> Checking for files in C:\Users\EYNDSouza\Documents\Etihad Process\UpdateiSaveDataFromSharepointList\UpdateiSaveDataFromSharepointList\Data\Input\ Path
+16:19:24             Trace  -------> Deleting the files in from C:\Users\EYNDSouza\Documents\Etihad Process\UpdateiSaveDataFromSharepointList\UpdateiSaveDataFromSharepointList\Data\Input\ Path
+16:19:25             Trace  -------> Downloading Offer images
+16:20:04             Trace  -------> Offer Added Successfully
+16:20:04             Trace  -------> Updating Bot Logs
+16:20:07             Trace  -------> Bot Log added for the offer ID 15% off on all products
+16:20:10             Trace  -------> Getting bot logs list from share point list

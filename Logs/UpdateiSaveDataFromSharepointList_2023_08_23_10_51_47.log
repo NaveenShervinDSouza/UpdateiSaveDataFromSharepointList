@@ -1,0 +1,9 @@
+﻿10:51:49             Trace  -------> Log File Created
+10:51:50             Trace  -------> Checking for files in C:\Users\EYNDSouza\Documents\Etihad Process\UpdateiSaveDataFromSharepointList\UpdateiSaveDataFromSharepointList\Data\Input\ Path
+10:51:52             Trace  -------> Opening applications...
+10:51:53             Trace  -------> Getting isave offer master list from share point list
+10:52:38             Trace  -------> Login to iSave application
+10:52:53             Trace  -------> Fetching Credentials for : iSave_Cred
+10:53:01             Trace  -------> Login to iSave application completed succesfully
+10:53:08             Trace  -------> Getting bot logs list from share point list
+10:53:13             Trace  -------> Adding offer

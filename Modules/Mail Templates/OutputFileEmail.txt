@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body{font-family: 'Open Sans', sans-serif;}
+p{color:#4d94ff;}
+</style>
+</head>
+<body>
+<p>
+<br><br>
+Dear Team,<br><br>
+
+This is a message from the Digital RPA BOT.<br>Update iSave from SharePoint List Process has completed successfully. <br>
+
+
+<br>{1}<br>
+Kindly find the detailed output of updates below
+<br>{2}<br>
+
+
+Process Start Time : {3}<br>
+Process End Time  : {4}<br>
+
+<br><br> 
+
+Thanks,<br>
+<div style="color:#BD8B13">Digital RPA BOT</div><br>
+**<i>To report an issue please send an email to </i><a href="mailto:askRPAsupport@Etihad.ae">askRPAsupport@Etihad.ae</a>
+</body>
+</html>

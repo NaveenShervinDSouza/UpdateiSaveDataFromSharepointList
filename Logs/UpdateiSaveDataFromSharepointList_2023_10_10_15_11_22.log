@@ -1,0 +1,25 @@
+﻿15:11:24             Trace  -------> Log File Created
+15:11:26             Trace  -------> Checking for files in C:\Users\RPABOT27\Documents\UiPath\update_isave_data_from_sharepoint_list\Data\Input\ Path
+15:11:27             Trace  -------> Deleting the files in from C:\Users\RPABOT27\Documents\UiPath\update_isave_data_from_sharepoint_list\Data\Input\ Path
+15:12:18             Trace  -------> Opening applications...
+15:12:20             Trace  -------> Getting isave offer master list from share point list
+15:12:29             Trace  -------> Login to iSave application
+15:13:12             Trace  -------> Fetching Credentials for : RPABOT27_BOTCred
+15:13:30             Trace  -------> Login to iSave application completed succesfully
+15:13:38             Trace  -------> Getting bot logs list from share point list
+15:13:59             Trace  -------> Updating offer
+15:18:55             Trace  -------> Getting bot logs list from share point list
+15:22:21             Trace  -------> Adding offer
+15:23:18             Trace  -------> Checking for files in C:\Users\RPABOT27\Documents\UiPath\update_isave_data_from_sharepoint_list\Data\Input\ Path
+15:23:20             Trace  -------> Downloading Offer images
+15:27:23             Trace  -------> Offer Added Successfully
+15:27:27             Trace  -------> Updating Bot Logs
+15:27:32             Trace  -------> Bot Log added for the offer ID 2023-10-04T04:26:25Z
+15:27:40             Trace  -------> Getting bot logs list from share point list
+15:31:48             Trace  -------> Adding offer
+15:32:39             Trace  -------> Checking for files in C:\Users\RPABOT27\Documents\UiPath\update_isave_data_from_sharepoint_list\Data\Input\ Path
+15:32:41             Trace  -------> Deleting the files in from C:\Users\RPABOT27\Documents\UiPath\update_isave_data_from_sharepoint_list\Data\Input\ Path
+15:32:42             Trace  -------> Downloading Offer images
+15:35:37             Trace  -------> Offer Added Successfully
+15:35:40             Trace  -------> Updating Bot Logs
+15:35:45             Trace  -------> Bot Log added for the offer ID 2023-10-05T17:56:11Z

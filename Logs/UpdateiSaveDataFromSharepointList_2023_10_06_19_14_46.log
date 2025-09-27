@@ -1,0 +1,10 @@
+﻿19:14:48             Trace  -------> Log File Created
+19:14:49             Trace  -------> Checking for files in C:\Users\RPABOT27\Documents\UiPath\update_isave_data_from_sharepoint_list\Data\Input\ Path
+19:15:12             Trace  -------> Opening applications...
+19:15:14             Trace  -------> Getting isave offer master list from share point list
+19:15:29             Trace  -------> Login to iSave application
+19:16:03             Trace  -------> Fetching Credentials for : RPABOT27_BOTCred
+19:16:13             Trace  -------> Login to iSave application completed succesfully
+19:16:19             Trace  -------> Getting bot logs list from share point list
+19:18:46             Trace  -------> Updating offer
+19:20:35             Trace  -------> Adding offer

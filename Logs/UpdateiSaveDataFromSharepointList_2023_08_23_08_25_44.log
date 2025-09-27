@@ -1,0 +1,22 @@
+﻿08:25:46             Trace  -------> Log File Created
+08:25:47             Trace  -------> Checking for files in C:\Users\EYNDSouza\Documents\Etihad Process\UpdateiSaveDataFromSharepointList\UpdateiSaveDataFromSharepointList\Data\Input\ Path
+08:25:48             Trace  -------> Deleting the files in from C:\Users\EYNDSouza\Documents\Etihad Process\UpdateiSaveDataFromSharepointList\UpdateiSaveDataFromSharepointList\Data\Input\ Path
+08:25:50             Trace  -------> Opening applications...
+08:25:51             Trace  -------> Getting isave offer master list from share point list
+08:26:28             Trace  -------> Login to iSave application
+08:26:42             Trace  -------> Fetching Credentials for : iSave_Cred
+08:26:50             Trace  -------> Login to iSave application completed succesfully
+08:26:56             Trace  -------> Getting bot logs list from share point list
+08:27:01             Trace  -------> Updating offer
+08:28:22             Trace  -------> Checking for files in C:\Users\EYNDSouza\Documents\Etihad Process\UpdateiSaveDataFromSharepointList\UpdateiSaveDataFromSharepointList\Data\Input\ Path
+08:29:08             Trace  -------> Offer Updated Successfully
+08:29:11             Trace  -------> Updating Bot Logs
+08:29:16             Trace  -------> Bot Log added for the offer ID OFF51
+08:29:26             Trace  -------> Getting bot logs list from share point list
+08:29:34             Trace  -------> Getting bot logs list from share point list
+08:29:40             Trace  -------> Updating offer
+08:30:54             Trace  -------> Checking for files in C:\Users\EYNDSouza\Documents\Etihad Process\UpdateiSaveDataFromSharepointList\UpdateiSaveDataFromSharepointList\Data\Input\ Path
+08:30:55             Trace  -------> Deleting the files in from C:\Users\EYNDSouza\Documents\Etihad Process\UpdateiSaveDataFromSharepointList\UpdateiSaveDataFromSharepointList\Data\Input\ Path
+08:31:40             Trace  -------> Offer Updated Successfully
+08:31:42             Trace  -------> Updating Bot Logs
+08:31:47             Trace  -------> Bot Log added for the offer ID OFF49

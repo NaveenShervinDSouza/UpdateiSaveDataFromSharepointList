@@ -1,0 +1,23 @@
+﻿09:54:58             Trace  -------> Log File Created
+09:55:00             Trace  -------> Checking for files in C:\Users\EYNDSouza\Documents\Etihad Process\UpdateiSaveDataFromSharepointList\UpdateiSaveDataFromSharepointList\Data\Input\ Path
+09:55:05             Trace  -------> Opening applications...
+09:55:06             Trace  -------> Getting isave offer master list from share point list
+09:55:35             Trace  -------> Login to iSave application
+09:56:19             Trace  -------> Fetching Credentials for : iSave_Cred
+09:56:21             Trace  -------> Login to iSave application completed succesfully
+09:56:27             Trace  -------> Getting bot logs list from share point list
+09:56:35             Trace  -------> Getting bot logs list from share point list
+09:59:34             Trace  -------> Updating offer
+10:00:46             Trace  -------> Checking for files in C:\Users\EYNDSouza\Documents\Etihad Process\UpdateiSaveDataFromSharepointList\UpdateiSaveDataFromSharepointList\Data\Input\ Path
+10:02:09             Trace  -------> Offer Updated Successfully
+10:02:13             Trace  -------> Updating Bot Logs
+10:02:17             Trace  -------> Bot Log added for the offer ID OFF1150
+10:02:25             Trace  -------> Getting bot logs list from share point list
+10:02:38             Trace  -------> Adding offer
+10:03:19             Trace  -------> Checking for files in C:\Users\EYNDSouza\Documents\Etihad Process\UpdateiSaveDataFromSharepointList\UpdateiSaveDataFromSharepointList\Data\Input\ Path
+10:03:21             Trace  -------> Deleting the files in from C:\Users\EYNDSouza\Documents\Etihad Process\UpdateiSaveDataFromSharepointList\UpdateiSaveDataFromSharepointList\Data\Input\ Path
+10:03:23             Trace  -------> Downloading Offer images
+10:07:02             Trace  -------> Login to iSave application
+10:07:07             Trace  -------> Fetching Credentials for : iSave_Cred
+10:08:15             Trace  -------> Fetching Credentials for : iSave_Cred
+10:08:17             Trace  -------> Login to iSave application completed succesfully

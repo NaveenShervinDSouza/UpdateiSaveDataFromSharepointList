@@ -1,0 +1,19 @@
+﻿08:32:25             Trace  -------> Log File Created
+08:32:26             Trace  -------> Checking for files in C:\Users\EYNDSouza\Documents\Etihad Process\UpdateiSaveDataFromSharepointList\UpdateiSaveDataFromSharepointList\Data\Input\ Path
+08:32:31             Trace  -------> Opening applications...
+08:32:32             Trace  -------> Getting isave offer master list from share point list
+08:34:31             Trace  -------> Login to iSave application
+08:34:45             Trace  -------> Fetching Credentials for : iSave_Cred
+08:35:00             Trace  -------> Login to iSave application completed succesfully
+08:35:05             Trace  -------> Getting bot logs list from share point list
+08:35:12             Trace  -------> Getting bot logs list from share point list
+08:35:16             Trace  -------> Updating offer
+08:36:27             Trace  -------> Checking for files in C:\Users\EYNDSouza\Documents\Etihad Process\UpdateiSaveDataFromSharepointList\UpdateiSaveDataFromSharepointList\Data\Input\ Path
+08:37:50             Trace  -------> Offer Updated Successfully
+08:37:53             Trace  -------> Updating Bot Logs
+08:38:01             Trace  -------> Bot Log added for the offer ID OFF1150
+08:38:07             Trace  -------> Getting bot logs list from share point list
+08:38:14             Trace  -------> Adding offer
+08:38:46             Trace  -------> Checking for files in C:\Users\EYNDSouza\Documents\Etihad Process\UpdateiSaveDataFromSharepointList\UpdateiSaveDataFromSharepointList\Data\Input\ Path
+08:38:48             Trace  -------> Deleting the files in from C:\Users\EYNDSouza\Documents\Etihad Process\UpdateiSaveDataFromSharepointList\UpdateiSaveDataFromSharepointList\Data\Input\ Path
+08:38:50             Trace  -------> Downloading Offer images

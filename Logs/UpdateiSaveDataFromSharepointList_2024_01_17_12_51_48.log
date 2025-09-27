@@ -1,0 +1,4 @@
+﻿12:51:49             Trace  -------> Log File Created
+12:51:50             Trace  -------> Checking for files in C:\Users\eyndsouza\Documents\UiPath\update_isave_data_from_sharepoint_list\Data\Input\ Path
+12:52:31             Trace  -------> Opening applications...
+12:52:32             Trace  -------> Getting isave offer master list from share point list
